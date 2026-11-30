@@ -1,0 +1,1 @@
+ -lwinhttp -lgdiplus -lole32 -loleaut32 -lgdi32 -luser32 -ld3d11 -ldxgi -lversion -lbcrypt -lwinmm -liphlpapi -ladvapi32 -lshell32 -luuid -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32 

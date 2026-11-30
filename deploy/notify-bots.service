@@ -1,0 +1,15 @@
+[Unit]
+Description=icarus notify bots (Telegram getUpdates poller)
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/var/www/html
+ExecStart=/usr/bin/php /var/www/html/cron/notify_bots.php
+Restart=always
+RestartSec=3
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

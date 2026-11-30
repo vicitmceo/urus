@@ -1,0 +1,2381 @@
+<!DOCTYPE html>
+<html lang="ru" style="background:#070809;color-scheme:dark">
+<head>
+<meta charset="UTF-8">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#070809">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache">
+<meta name="robots" content="noindex,nofollow">
+<meta name="csrf" content="" data-boot="csrf">
+<title>Dashboard</title>
+<style>html,body{margin:0;background:#070809!important;color-scheme:dark}#boot{position:fixed;inset:0;z-index:2147483647;background:#070809}html.ui-ready #boot{display:none!important}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+<script>setTimeout(function(){document.documentElement.classList.add('ui-ready')},8000)</script>
+</head>
+<body>
+<div id="boot" aria-hidden="true"></div>
+
+
+<div class="notif-toast-container" id="notifToasts"></div>
+<div class="app-bg" aria-hidden="true">
+  <div class="bg-layer bg-base"></div>
+  <div class="bg-layer bg-vignette"></div>
+</div>
+
+<div class="shell-top">
+
+<header class="header">
+  <div class="header-cluster">
+    <div class="island-stack">
+    <div class="dash-island" id="dashIsland">
+      <button type="button" class="island-toggle" id="islandToggle" aria-expanded="false" aria-controls="tabsNav">
+        <span class="island-dot" aria-hidden="true"></span>
+        <span class="island-now" id="islandNow"><span data-i18n="tab_stats"></span></span>
+        <span class="island-chev" aria-hidden="true"></span>
+      </button>
+      <nav class="tabs-nav" id="tabsNav">
+        <button class="tab-btn" onclick="switchTab('home',this)">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M3 9.5 12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1V9.5z"/>
+    </svg>
+          <span data-i18n="tab_home"></span>
+    </button>
+  <button class="tab-btn active" onclick="switchTab('stats',this)">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/>
+      <rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>
+    </svg>
+    <span data-i18n="tab_stats"></span>
+  </button>
+  <button class="tab-btn" onclick="switchTab('streams',this)">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <path d="M4 4h6v6H4z"/><path d="M14 4h6v6h-6z"/><path d="M4 14h6v6H4z"/><path d="M14 14h6v6h-6z"/>
+    </svg>
+    <span data-i18n="tab_streams"></span>
+  </button>
+  <div data-admin>
+  <button class="tab-btn" onclick="switchTab('users',this)">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+    </svg>
+    <span data-i18n="tab_users"></span>
+  </button>
+  <button class="tab-btn" onclick="switchTab('overview',this)"><span data-i18n="tab_overview"></span></button>
+  </div>
+  <button class="tab-btn" onclick="switchTab('files',this)">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><polyline points="13 2 13 9 20 9"/>
+    </svg>
+    <span data-i18n="tab_files"></span>
+  </button>
+        <button class="tab-btn" onclick="switchTab('bots',this)">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/>
+          </svg>
+          <span data-i18n="tab_bots"></span>
+        </button>
+  <button class="tab-btn" onclick="switchTab('scan',this)">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+      <path d="M9 12l2 2 4-4"/>
+    </svg>
+    <span data-i18n="tab_scan"></span>
+  </button>
+  <button class="tab-btn" onclick="switchTab('build',this)">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <path d="M12 2v4"/><path d="M12 18v4"/><path d="m4.93 4.93 2.83 2.83"/><path d="m16.24 16.24 2.83 2.83"/>
+      <path d="M2 12h4"/><path d="M18 12h4"/><path d="m4.93 19.07 2.83-2.83"/><path d="m16.24 7.76 2.83-2.83"/>
+    </svg>
+    <span data-i18n="tab_build"></span>
+  </button>
+  <button class="tab-btn" onclick="switchTab('plugins',this)">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>
+    </svg>
+    <span data-i18n="tab_plugins"></span>
+  </button>
+  <button class="tab-btn tab-macos" onclick="switchTab('macos',this)">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/>
+    </svg>
+    <span>IcMacOs</span>
+  </button>
+
+  <div data-admin>
+  <button class="tab-btn" onclick="switchTab('audit',this)"><span data-i18n="tab_audit"></span></button>
+  <button class="tab-btn" onclick="switchTab('tpl',this)">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>
+    </svg>
+    <span data-i18n="tab_tpl"></span>
+  </button>
+  </div>
+</nav>
+    </div>
+    <div class="island-nick"><span data-user="name"></span></div>
+    </div>
+    <div class="notif-wrap" id="notifWrap">
+      <button type="button" class="notif-bell" id="notifBell" data-i18n-title="notif_title">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+          <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+        </svg>
+        <span class="notif-badge" id="notifBadge" hidden>0</span>
+      </button>
+      <div class="notif-pop" id="notifPop" hidden>
+        <div class="notif-pop-head">
+          <span class="notif-pop-title"><span data-i18n="notif_title"></span></span>
+          <div class="notif-head-actions">
+            <div data-admin>
+            <button type="button" class="notif-compose-toggle" id="notifComposeToggle" data-i18n-title="notif_send">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </button>
+            </div>
+            <button type="button" class="notif-mark-all" id="notifMarkAll"><span data-i18n="notif_mark_all"></span></button>
+          </div>
+        </div>
+        <div data-admin>
+        <div class="notif-compose" id="notifCompose">
+          <div class="notif-compose-inner">
+            <div class="notif-compose-row">
+              <select id="notifSendKind" class="notif-send-select">
+                <option value="info"><span data-i18n="notif_kind_info"></span></option>
+                <option value="warning"><span data-i18n="notif_kind_warning"></span></option>
+                <option value="urgent"><span data-i18n="notif_kind_urgent"></span></option>
+                <option value="success"><span data-i18n="notif_kind_success"></span></option>
+              </select>
+              <select id="notifSendTarget" class="notif-send-select">
+                <option value="0"><span data-i18n="notif_send_all"></span></option>
+              </select>
+            </div>
+            <input type="text" id="notifSendTitle" class="notif-send-input" data-i18n-placeholder="notif_send_title">
+            <input type="text" id="notifSendBody" class="notif-send-input" data-i18n-placeholder="notif_send_body">
+            <button type="button" class="notif-send-btn" id="notifSendBtn">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+              <span data-i18n="notif_send"></span>
+            </button>
+          </div>
+        </div>
+        </div>
+        <div class="notif-list" id="notifList">
+          <div class="notif-empty">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity=".25"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            <span><span data-i18n="notif_empty"></span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="header-stats" id="headerStatsFilters">
+      <select id="tokenFilter" onchange="loadData()" data-i18n-aria-label="filter_token">
+      <option value="all"><span data-i18n="all_tokens"></span></option>
+    </select>
+      <select id="periodFilter" onchange="onPeriodChange()" data-i18n-aria-label="period">
+      <option value="today"><span data-i18n="period_today"></span></option>
+      <option value="7"><span data-i18n="period_7"></span></option>
+      <option value="14" selected><span data-i18n="period_14"></span></option>
+      <option value="30"><span data-i18n="period_30"></span></option>
+      <option value="90"><span data-i18n="period_90"></span></option>
+      <option value="all"><span data-i18n="period_all"></span></option>
+      <option value="custom"><span data-i18n="period_custom"></span></option>
+    </select>
+    <div class="period-custom" id="periodCustom">
+      <input type="date" id="periodFrom">
+        <span class="dash-muted">—</span>
+      <input type="date" id="periodTo">
+      <button class="btn-icon" onclick="loadData()">OK</button>
+    </div>
+    </div>
+    <div class="header-gear" id="headerGear">
+      <button type="button" class="gear-btn" id="gearBtn" aria-haspopup="menu" aria-expanded="false" data-i18n-title="settings">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+        </svg>
+      </button>
+      <div class="gear-menu" id="gearMenu" role="menu" hidden>
+        <div class="gear-user"><span data-user="name"></span><div data-admin> · <span data-i18n="admin"></span></div></div>
+        <div class="gear-meta">
+          <span class="last-upd" id="lastUpd">—</span>
+        </div>
+        <div class="lang-switch" role="group" aria-label="Language"><a data-lang="ru" class="lang-btn" href="#">RU</a><a data-lang="en" class="lang-btn" href="#">EN</a></div>
+        <div class="gear-stats-tools" id="gearStatsTools">
+          <button type="button" class="gear-item" role="menuitem" id="feedLaunch"><span data-i18n="recent_events"></span></button>
+          <button type="button" class="gear-item" role="menuitem" onclick="setGearOpen(false);exportCsv('events')"><span data-i18n="export_events"></span></button>
+          <button type="button" class="gear-item" role="menuitem" onclick="setGearOpen(false);exportCsv('ips')"><span data-i18n="export_ips"></span></button>
+          <button type="button" class="gear-item" role="menuitem" onclick="setGearOpen(false);exportCsv('tokens')"><span data-i18n="export_tokens"></span></button>
+          <button type="button" class="gear-item" role="menuitem" id="statsResetTokenBtn" style="display:none" onclick="setGearOpen(false);resetStatsScope('token')"><span data-i18n="stats_reset_token"></span></button>
+          <button type="button" class="gear-item" role="menuitem" onclick="setGearOpen(false);resetStatsScope('mine')"><span data-i18n="stats_reset_mine"></span></button>
+          <div data-admin>
+          <button type="button" class="gear-item" role="menuitem" onclick="setGearOpen(false);resetStatsScope('global')"><span data-i18n="stats_reset_global"></span></button>
+          </div>
+        </div>
+        <div data-admin>
+        <div class="gear-tab-works-box">
+          <div class="gear-tab-works-head"><span data-boot="works-gear"></span></div>
+          <div id="gearTabWorks"></div>
+        </div>
+        </div>
+        <button type="button" class="gear-item" role="menuitem" onclick="setGearOpen(false);openSettings()">
+          <span data-i18n="settings"></span>
+        </button>
+                <a class="gear-item gear-logout" role="menuitem" data-nav="logout" href="#"><span data-i18n="logout"></span></a>
+      </div>
+      <div class="feed-pop" id="feedPop" hidden>
+        <div class="feed-pop-head">
+          <span><span data-i18n="recent_events"></span></span>
+          <span class="feed-pop-cnt" id="cntFeed">—</span>
+        </div>
+        <div class="feed-filters">
+          <select id="feedEvent" onchange="loadData()">
+            <option value=""><span data-i18n="all_events"></span></option>
+            <option value="view">view</option>
+            <option value="copy">copy</option>
+            <option value="execute">execute</option>
+            <option value="download">download</option>
+            <option value="launch_ok">start</option>
+            <option value="launch_fail">start fail</option>
+          </select>
+          <input type="text" id="feedIp" data-i18n-placeholder="filter_ip" onkeydown="if(event.key==='Enter')loadData()">
+          <button class="btn-icon" onclick="loadData()"><span data-i18n="filter_btn"></span></button>
+        </div>
+        <div class="feed" id="feedList">
+          <span class="dash-muted"><span data-i18n="loading"></span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+  </div>
+
+
+<div id="tabLoading" class="tab-loading" aria-live="polite" aria-busy="true" hidden>
+  <div class="tab-loading-spin" aria-hidden="true"></div>
+  <div class="tab-loading-text"><span data-i18n="loading"></span></div>
+    </div>
+
+<div class="tab-pane" id="tab-home" style="padding-top:20px">
+  <div class="wrap tab-scene">
+    <section class="tab-section home-section">
+      <div class="home-hero tab-assemble" style="--d:0">
+        <div class="home-hero-text">
+          <h2 class="home-title"><span data-i18n="home_title"></span></h2>
+          <p class="home-sub"><span data-i18n="home_sub"></span></p>
+        </div>
+        <div class="home-status" id="homeStatus" aria-live="polite">
+          <span class="dash-muted"><span data-i18n="loading"></span></span>
+        </div>
+      </div>
+
+      <div class="home-paths tab-assemble" style="--d:1">
+        <article class="home-path-card">
+          <div class="home-path-num" aria-hidden="true">1</div>
+          <div class="home-path-body">
+            <h3 class="home-path-title"><span data-i18n="home_path_stream_title"></span></h3>
+            <p class="home-path-sub"><span data-i18n="home_path_stream_sub"></span></p>
+            <p class="home-path-steps"><span data-i18n="home_path_stream_steps"></span></p>
+            <button type="button" class="home-path-btn" onclick="startPathCreateStream()"><span data-i18n="home_path_stream_btn"></span></button>
+          </div>
+        </article>
+        <article class="home-path-card home-path-card-accent">
+          <div class="home-path-num" aria-hidden="true">2</div>
+          <div class="home-path-body">
+            <h3 class="home-path-title"><span data-i18n="home_path_upload_title"></span></h3>
+            <p class="home-path-sub"><span data-i18n="home_path_upload_sub"></span></p>
+            <p class="home-path-steps"><span data-i18n="home_path_upload_steps"></span></p>
+            <button type="button" class="home-path-btn home-path-btn-accent" onclick="startPathUploadAndStream()"><span data-i18n="home_path_upload_btn"></span></button>
+          </div>
+        </article>
+      </div>
+
+      <div class="home-foot tab-assemble" style="--d:2">
+        <button type="button" class="home-foot-link" onclick="goTab('stats')"><span data-i18n="home_go_stats"></span> →</button>
+      </div>
+    </section>
+  </div>
+</div>
+
+<div class="tab-pane active is-revealed is-alive" id="tab-stats">
+<div class="wrap stats-cockpit">
+  <div class="stats-toolbar" id="statsToolbar">
+    <div class="stats-toolbar-filters" id="statsToolbarFilters"></div>
+    <button type="button" class="stats-tool-btn" id="statsRecentBtn" onclick="event.stopPropagation();setGearOpen(false);setFeedOpen(!document.getElementById('feedPop')?.hidden?false:true)">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      <span data-i18n="recent_events"></span>
+    </button>
+  </div>
+  <div class="stats-kpi">
+  <div class="funnel-stage">
+  <div class="funnel-main">
+  <div class="funnel funnel-3d" id="funnelBox">
+    <div class="funnel-step funnel-views assemble-piece" style="--d:0">
+      <div class="funnel-top">
+        <span class="funnel-lbl"><span data-i18n="funnel_views"></span></span>
+        <div class="funnel-ico">
+          <svg class="anim-eye" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+            <path class="eye-outline" d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" fill="none" stroke="currentColor" stroke-width="2"/>
+            <g class="eye-gaze"><circle class="eye-iris" cx="12" cy="12" r="3.5" fill="currentColor"/><circle cx="12" cy="12" r="1.5" fill="#0a0a0a"/><circle cx="13.2" cy="10.8" r=".8" fill="#fff" opacity=".9"/></g>
+            <path class="eye-lid" d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" fill="#121620"/>
+          </svg>
+        </div>
+      </div>
+      <div class="funnel-val" id="fViews">—</div>
+      <div class="funnel-bar"><div class="funnel-bar-fill" id="fBarViews" style="width:100%"></div></div>
+      <div class="funnel-pct">100%</div>
+    </div>
+    <div class="funnel-step funnel-copies assemble-piece" style="--d:1">
+      <div class="funnel-top">
+        <span class="funnel-lbl"><span data-i18n="funnel_copies"></span></span>
+        <div class="funnel-ico">
+          <svg class="anim-copy" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+            <rect class="copy-back" x="9" y="3" width="11" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+            <rect class="copy-front" x="4" y="7" width="11" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+          </svg>
+        </div>
+      </div>
+      <div class="funnel-val" id="fCopies">—</div>
+      <div class="funnel-bar"><div class="funnel-bar-fill" id="fBarCopies"></div></div>
+      <div class="funnel-pct" id="fCopyPct">—</div>
+    </div>
+    <div class="funnel-step funnel-exec assemble-piece" style="--d:2">
+      <div class="funnel-top">
+        <span class="funnel-lbl"><span data-i18n="funnel_exec"></span></span>
+        <div class="funnel-ico">
+          <svg class="anim-play" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+            <circle class="play-ring" cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".4"/>
+            <polygon class="play-tri" points="10 8 16 12 10 16" fill="currentColor"/>
+          </svg>
+        </div>
+      </div>
+      <div class="funnel-val" id="fExec">—</div>
+      <div class="funnel-bar"><div class="funnel-bar-fill" id="fBarExec"></div></div>
+      <div class="funnel-pct" id="fExecPct">—</div>
+      <div class="funnel-note" id="fExecBots" hidden></div>
+    </div>
+  </div>
+
+  <div class="metrics metrics-3d metrics-nest scene-3d" id="metricsBox">
+    <div class="metric metric-3d metric-ip assemble-piece" style="--d:3">
+      <div class="metric-shine"></div>
+      <div class="metric-top">
+        <span class="metric-label"><span data-i18n="metric_ips"></span></span>
+        <div class="icon-3d-wrap">
+          <svg class="anim-globe" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <circle class="globe-ring" cx="12" cy="12" r="10" fill="none" stroke-width="2"/>
+            <g class="globe-meridian">
+              <ellipse cx="12" cy="12" rx="4" ry="10" fill="none" stroke-width="1.6"/>
+              <line x1="2" y1="12" x2="22" y2="12" stroke-width="1.6" stroke="var(--3d-ip)"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+      <div class="metric-value" id="mIPs">—</div>
+      <div class="metric-hint"><span data-i18n="hint_unique_ips"></span></div>
+      <div class="metric-bar" aria-hidden="true"><i id="mBarIps" style="--w:100%"></i></div>
+    </div>
+    <div class="metric metric-3d metric-conv assemble-piece" style="--d:4">
+      <div class="metric-shine"></div>
+      <div class="metric-top">
+        <span class="metric-label"><span data-i18n="metric_conv"></span></span>
+        <div class="icon-3d-wrap">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 12h10"/><path d="M11 6l6 6-6 6"/>
+          </svg>
+        </div>
+      </div>
+      <div class="metric-value" id="mConv">—</div>
+      <div class="metric-hint" id="mConvHint"><span data-i18n="hint_conv"></span></div>
+      <div class="metric-bar" aria-hidden="true"><i id="mBarConv" style="--w:40%"></i></div>
+    </div>
+    <div class="metric metric-3d metric-country assemble-piece" style="--d:5">
+      <div class="metric-shine"></div>
+      <div class="metric-top">
+        <span class="metric-label"><span data-i18n="metric_country"></span></span>
+        <div class="icon-3d-wrap">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11z"/>
+            <circle cx="12" cy="10" r="2.2"/>
+          </svg>
+        </div>
+      </div>
+      <div class="metric-value metric-value-text" id="mCountry">—</div>
+      <div class="metric-hint" id="mCountryHint"><span data-i18n="hint_no_geo"></span></div>
+      <div class="metric-bar" aria-hidden="true"><i id="mBarCountry" style="--w:70%"></i></div>
+    </div>
+    <div class="metric metric-3d metric-streams assemble-piece" style="--d:6">
+      <div class="metric-shine"></div>
+      <div class="metric-top">
+        <span class="metric-label"><span data-i18n="metric_streams"></span></span>
+        <div class="icon-3d-wrap">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/>
+          </svg>
+        </div>
+      </div>
+      <div class="metric-value" id="mStreams">—</div>
+      <div class="metric-hint" id="mStreamsHint"><span data-i18n="hint_streams" data-i18n-var-total="—"></span></div>
+      <div class="metric-bar" aria-hidden="true"><i id="mBarStreams" style="--w:50%"></i></div>
+    </div>
+  </div>
+
+    </div>
+
+  <aside class="delivery-ring assemble-piece" id="deliveryRing" style="--d:3" data-i18n-aria-label="delivery_title">
+    <div class="delivery-ring-head">
+      <span class="delivery-ring-title"><span data-i18n="delivery_title"></span></span>
+      <span class="delivery-ring-pct" id="deliveryPct">—</span>
+    </div>
+    <div class="delivery-donut-wrap">
+      <canvas id="deliveryDonut" width="100" height="100"></canvas>
+    </div>
+    <div class="delivery-bar" id="deliveryBar" hidden></div>
+    <ul class="delivery-ring-legend" id="deliveryLegend"></ul>
+  </aside>
+  </div>
+  </div>
+
+  <div class="stats-board" id="statsBoard">
+    <div class="card card-3d-panel chart-card sb-chart assemble-piece">
+      <div class="card-head">
+        <div class="card-title">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#777" stroke-width="2" stroke-linecap="round">
+            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+          </svg>
+          <span data-i18n="activity"></span> <span id="chartPeriodLbl"><span data-i18n="period_14"></span></span>
+        </div>
+        <div class="card-head-tools">
+          <button type="button" class="stat-zoom" data-zoom="chart" aria-expanded="false" data-i18n-title="stat_zoom" data-i18n-label-on="stat_zoom" data-i18n-label-off="stat_zoom_off"><svg class="stat-zoom-in" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg><svg class="stat-zoom-out" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><line x1="10" y1="14" x2="3" y2="21"/><line x1="14" y1="10" x2="21" y2="3"/></svg></button>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="chart-wrap"><canvas id="chart"></canvas></div>
+      </div>
+    </div>
+
+    <div class="card card-3d-panel sb-countries assemble-piece" data-tilt-subtle>
+      <div class="card-head">
+        <div class="card-title">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#777" stroke-width="2" stroke-linecap="round">
+            <circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+          </svg>
+          <span data-i18n="top_countries"></span>
+        </div>
+        <div class="card-head-tools">
+        <span class="card-count" id="cntCountries">—</span>
+          <button type="button" class="stat-zoom" data-zoom="countries" aria-expanded="false" data-i18n-title="stat_zoom" data-i18n-label-on="stat_zoom" data-i18n-label-off="stat_zoom_off"><svg class="stat-zoom-in" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg><svg class="stat-zoom-out" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><line x1="10" y1="14" x2="3" y2="21"/><line x1="14" y1="10" x2="21" y2="3"/></svg></button>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="country-list" id="countriesList">
+          <span class="dash-muted"><span data-i18n="loading"></span></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card card-3d-panel sb-domains assemble-piece" data-tilt-subtle>
+      <div class="card-head">
+        <div class="card-title">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#777" stroke-width="2" stroke-linecap="round">
+            <circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+          </svg>
+          <span data-i18n="top_domains"></span>
+    </div>
+        <div class="card-head-tools">
+          <span class="card-count" id="cntDomains">—</span>
+          <button type="button" class="stat-zoom" data-zoom="domains" aria-expanded="false" data-i18n-title="stat_zoom" data-i18n-label-on="stat_zoom" data-i18n-label-off="stat_zoom_off"><svg class="stat-zoom-in" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg><svg class="stat-zoom-out" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><line x1="10" y1="14" x2="3" y2="21"/><line x1="14" y1="10" x2="21" y2="3"/></svg></button>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="country-list" id="domainsList">
+          <span class="dash-muted"><span data-i18n="loading"></span></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card card-3d-panel sb-ips assemble-piece" data-tilt-subtle>
+      <div class="card-head">
+        <div class="card-title">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#777" stroke-width="2" stroke-linecap="round">
+            <rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/>
+            <line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/>
+          </svg>
+          <span data-i18n="ip_addresses"></span>
+        </div>
+        <div class="card-head-tools">
+        <span class="card-count" id="cntIPs">—</span>
+          <button type="button" class="stat-zoom" data-zoom="ips" aria-expanded="false" data-i18n-title="stat_zoom" data-i18n-label-on="stat_zoom" data-i18n-label-off="stat_zoom_off"><svg class="stat-zoom-in" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg><svg class="stat-zoom-out" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><line x1="10" y1="14" x2="3" y2="21"/><line x1="14" y1="10" x2="21" y2="3"/></svg></button>
+        </div>
+      </div>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>IP</th>
+              <th><span data-i18n="country"></span></th>
+              <th>Views</th>
+              <th>Copies</th>
+              <th>Exec</th>
+              <th><span data-i18n="last_visit"></span></th>
+            </tr>
+          </thead>
+          <tbody id="ipsBody">
+            <tr><td colspan="6" class="dash-empty"><span data-i18n="loading"></span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card card-3d-panel os-board sb-os assemble-piece" data-tilt-subtle>
+      <div class="card-head">
+        <div class="card-title">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#777" stroke-width="2" stroke-linecap="round">
+            <rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>
+          </svg>
+          <span data-i18n="top_os"></span>
+        </div>
+        <div class="card-head-tools">
+          <span class="card-count" id="cntOs">—</span>
+          <button type="button" class="stat-zoom" data-zoom="os" aria-expanded="false" data-i18n-title="stat_zoom" data-i18n-label-on="stat_zoom" data-i18n-label-off="stat_zoom_off"><svg class="stat-zoom-in" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg><svg class="stat-zoom-out" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><line x1="10" y1="14" x2="3" y2="21"/><line x1="14" y1="10" x2="21" y2="3"/></svg></button>
+      </div>
+        </div>
+      <div class="card-body os-board-body">
+        <div class="os-share-track" id="osShareTrack" hidden></div>
+        <div class="os-legend" id="osLegend"></div>
+        <div class="os-tiles" id="osList">
+          <span class="dash-muted"><span data-i18n="loading"></span></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card card-3d-panel sb-tokens assemble-piece" data-tilt-subtle>
+    <div class="card-head">
+      <div class="card-title">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#777" stroke-width="2" stroke-linecap="round">
+          <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/>
+          <line x1="7" y1="7" x2="7.01" y2="7"/>
+        </svg>
+        <span data-i18n="by_tokens"></span>
+      </div>
+        <div class="card-head-tools">
+          <button type="button" class="stat-zoom" data-zoom="tokens" aria-expanded="false" data-i18n-title="stat_zoom" data-i18n-label-on="stat_zoom" data-i18n-label-off="stat_zoom_off"><svg class="stat-zoom-in" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg><svg class="stat-zoom-out" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><line x1="10" y1="14" x2="3" y2="21"/><line x1="14" y1="10" x2="21" y2="3"/></svg></button>
+        </div>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th><span data-i18n="file"></span></th>
+            <th>Views</th>
+            <th>Copies</th>
+            <th>Exec</th>
+            <th><span data-i18n="conversion"></span></th>
+          </tr>
+        </thead>
+        <tbody id="tokensBody">
+            <tr><td colspan="5" class="dash-empty"><span data-i18n="loading"></span></td></tr>
+        </tbody>
+      </table>
+      </div>
+    </div>
+  </div>
+
+  </div>
+  </div>
+
+  <div class="tab-pane" id="tab-streams" style="padding-top:20px">
+    <div class="wrap tab-scene">
+      <section class="tab-section">
+        <div class="tab-section-head tab-assemble" style="--d:0">
+          <div class="tab-head-icon" aria-hidden="true">
+            <svg class="anim-link" viewBox="0 0 24 24"><path class="link-a" d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path class="link-b" d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          </div>
+          <div class="tab-head-text">
+            <h3 class="story-title"><span data-i18n="streams_title"></span></h3>
+            <p class="story-sub"><span data-i18n="streams_sub"></span></p>
+          </div>
+        </div>
+
+      <div class="card card-3d-panel tab-assemble" style="--d:1;margin-bottom:20px" id="streamCreateCard">
+        <div class="card-head">
+          <div class="card-title">
+            <span class="head-ico"><svg class="anim-plus" viewBox="0 0 24 24"><line class="plus-v" x1="12" y1="5" x2="12" y2="19"/><line class="plus-h" x1="5" y1="12" x2="19" y2="12"/></svg></span>
+            <span data-i18n="create_stream"></span>
+          </div>
+        </div>
+        <div class="card-body">
+          <p class="stream-create-steps-hint"><span data-i18n="stream_create_steps"></span></p>
+          <div class="stream-create">
+            <div class="stream-create-field">
+              <label><span data-i18n="stream_name"></span></label>
+              <div class="stream-name-row">
+                <input type="text" id="newStreamName" placeholder="proliv33" autocomplete="off">
+                <button type="button" class="stream-rand-btn" onclick="randomStreamName()" data-i18n-title="random_name">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
+                  <span data-i18n="rand_btn"></span>
+                </button>
+            </div>
+            </div>
+            <div class="stream-create-field">
+              <label><span data-i18n="file"></span></label>
+              <select id="newStreamFile"></select>
+            </div>
+            <div class="stream-create-submit">
+              <label aria-hidden="true">&nbsp;</label>
+              <button type="button" class="btn-primary btn-accent" onclick="createStream()"><span data-i18n="create"></span></button>
+          </div>
+          </div>
+          <div class="stream-create-field" style="margin-top:10px" id="newStreamDomainsWrap">
+            <label class="stream-domain-label"><span data-i18n="domains"></span></label>
+            <div class="stream-domain-picker" id="newStreamDomainPicker">
+              <span class="sdomain-no-domains"><span data-i18n="no_domains"></span></span>
+            </div>
+          </div>
+          <div class="stream-create-hint"><span data-i18n="stream_hint_prefix"></span> <code id="newStreamPreview">https://domain.com/proliv33/api</code> <span data-i18n="stream_hint_suffix"></span></div>
+          <div class="stream-msg" id="streamCreateMsg"></div>
+        </div>
+      </div>
+
+      <div class="card card-3d-panel tab-assemble" style="--d:2">
+        <div class="card-head">
+          <div class="card-title">
+            <span class="head-ico"><svg class="anim-grid" viewBox="0 0 24 24"><rect class="grid-cell" x="3" y="3" width="7" height="7"/><rect class="grid-cell" x="14" y="3" width="7" height="7"/><rect class="grid-cell" x="3" y="14" width="7" height="7"/><rect class="grid-cell" x="14" y="14" width="7" height="7"/></svg></span>
+            <span data-i18n="active_streams"></span>
+          </div>
+          <span class="card-count" id="cntStreams">—</span>
+        </div>
+        <div class="streams-grid" id="streamsGrid">
+          <span class="dash-muted" style="padding:16px"><span data-i18n="loading"></span></span>
+        </div>
+      </div>
+      </section>
+    </div>
+  </div>
+
+  <div data-admin>
+
+  <div class="tab-pane" id="tab-overview" style="padding-top:20px">
+    <div class="wrap tab-scene">
+      <section class="tab-section">
+        <div class="tab-section-head tab-assemble" style="--d:0">
+          <div class="tab-head-icon" aria-hidden="true">
+            <svg class="anim-bars" viewBox="0 0 24 24"><line class="bar b1" x1="18" y1="20" x2="18" y2="10"/><line class="bar b2" x1="12" y1="20" x2="12" y2="4"/><line class="bar b3" x1="6" y1="20" x2="6" y2="14"/></svg>
+          </div>
+          <div class="tab-head-text">
+            <h3 class="story-title"><span data-i18n="overview_title"></span></h3>
+            <p class="story-sub"><span data-i18n="overview_sub"></span></p>
+          </div>
+        </div>
+      <div class="filter filter-3d tab-assemble" style="--d:1;margin-bottom:16px">
+        <label><span data-i18n="period"></span></label>
+        <select id="overviewPeriod" onchange="loadOverview()">
+          <option value="7"><span data-i18n="period_7"></span></option>
+          <option value="30" selected><span data-i18n="period_30"></span></option>
+          <option value="90"><span data-i18n="period_90"></span></option>
+        </select>
+      </div>
+      <div class="card card-3d-panel tab-assemble" style="--d:2">
+        <div class="card-head"><div class="card-title"><span class="head-ico"><svg class="anim-bars" viewBox="0 0 24 24"><line class="bar b1" x1="18" y1="20" x2="18" y2="10"/><line class="bar b2" x1="12" y1="20" x2="12" y2="4"/><line class="bar b3" x1="6" y1="20" x2="6" y2="14"/></svg></span><span data-i18n="clients_summary"></span></div></div>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr>
+              <th><span data-i18n="client"></span></th><th><span data-i18n="tab_files"></span></th><th><span data-i18n="streams"></span></th><th>Views</th><th>Copies</th><th>Exec</th><th><span data-i18n="subscription"></span></th>
+            </tr></thead>
+            <tbody id="overviewBody"><tr><td colspan="7" class="dash-empty"><span data-i18n="loading"></span></td></tr></tbody>
+          </table>
+        </div>
+      </div>
+      </section>
+    </div>
+  </div>
+
+  <div class="tab-pane" id="tab-audit" style="padding-top:20px">
+    <div class="wrap tab-scene">
+      <section class="tab-section">
+        <div class="tab-section-head tab-assemble" style="--d:0">
+          <div class="tab-head-icon" aria-hidden="true">
+            <svg class="anim-doc" viewBox="0 0 24 24"><path class="doc-body" d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline class="doc-body" points="14 2 14 8 20 8"/><line class="doc-line" x1="16" y1="13" x2="8" y2="13"/><line class="doc-line" x1="16" y1="17" x2="8" y2="17"/></svg>
+          </div>
+          <div class="tab-head-text">
+            <h3 class="story-title"><span data-i18n="audit_title"></span></h3>
+            <p class="story-sub"><span data-i18n="audit_sub"></span></p>
+          </div>
+        </div>
+      <div class="card card-3d-panel tab-assemble" style="--d:1">
+        <div class="card-head"><div class="card-title"><span class="head-ico"><svg class="anim-doc" viewBox="0 0 24 24"><path class="doc-body" d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline class="doc-body" points="14 2 14 8 20 8"/><line class="doc-line" x1="16" y1="13" x2="8" y2="13"/><line class="doc-line" x1="16" y1="17" x2="8" y2="17"/></svg></span><span data-i18n="audit_log"></span></div></div>
+        <div class="tbl-wrap" style="max-height:520px">
+          <table>
+            <thead><tr><th><span data-i18n="time"></span></th><th><span data-i18n="who"></span></th><th><span data-i18n="action"></span></th><th><span data-i18n="details"></span></th></tr></thead>
+            <tbody id="auditBody"><tr><td colspan="4" class="dash-empty"><span data-i18n="loading"></span></td></tr></tbody>
+          </table>
+        </div>
+      </div>
+      </section>
+    </div>
+  </div>
+  </div>
+
+  <div data-admin>
+
+  <div class="tab-pane" id="tab-users" style="padding-top:20px">
+    <div class="wrap tab-scene">
+      <section class="tab-section">
+        <div class="tab-section-head tab-assemble" style="--d:0">
+          <div class="tab-head-icon" aria-hidden="true">
+            <svg class="anim-users" viewBox="0 0 24 24"><path class="user-body" d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle class="user-head" cx="8.5" cy="7" r="4"/><g class="user-plus"><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></g></svg>
+          </div>
+          <div class="tab-head-text">
+            <h3 class="story-title"><span data-i18n="clients_title"></span></h3>
+            <p class="story-sub"><span data-i18n="clients_sub"></span></p>
+          </div>
+        </div>
+
+      <div class="card card-3d-panel tab-assemble" style="--d:1;margin-bottom:20px">
+        <div class="card-head">
+          <div class="card-title"><span class="head-ico"><svg class="anim-users" viewBox="0 0 24 24"><path class="user-body" d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle class="user-head" cx="8.5" cy="7" r="4"/><g class="user-plus"><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></g></svg></span><span data-i18n="create_user"></span></div>
+        </div>
+        <div class="card-body">
+          <div class="stream-create">
+            <div class="stream-create-field">
+              <label><span data-i18n="login"></span></label>
+              <input type="text" id="newUserLogin" placeholder="user1">
+            </div>
+            <div class="stream-create-field">
+              <label><span data-i18n="password"></span></label>
+              <input type="password" id="newUserPass" placeholder="••••••">
+            </div>
+            <div class="stream-create-field">
+              <label><span data-i18n="name"></span></label>
+              <input type="text" id="newUserLabel" placeholder="Client 1">
+            </div>
+            <div class="stream-create-field">
+              <label><span data-i18n="subscription"></span></label>
+              <select id="newUserPlan">
+                <option value=""><span data-i18n="no_subscription"></span></option>
+                <option value="1"><span data-i18n="plan_1day"></span></option>
+                <option value="week"><span data-i18n="plan_week"></span></option>
+                <option value="2weeks"><span data-i18n="plan_2weeks"></span></option>
+                <option value="month" selected><span data-i18n="plan_month"></span></option>
+                <option value="3months"><span data-i18n="plan_3months"></span></option>
+              </select>
+            </div>
+            <div class="stream-create-field">
+              <label><span data-i18n="grant_sub_days"></span></label>
+              <input type="number" min="1" max="9999" id="newUserSubDays" data-i18n-placeholder="sub_days_short">
+            </div>
+            <div class="stream-create-field">
+              <label><span data-i18n="bot_subscription"></span></label>
+              <select id="newUserBotPlan">
+                <option value="" selected><span data-i18n="no_subscription"></span></option>
+                <option value="1"><span data-i18n="plan_1day"></span></option>
+                <option value="week"><span data-i18n="plan_week"></span></option>
+                <option value="2weeks"><span data-i18n="plan_2weeks"></span></option>
+                <option value="month"><span data-i18n="plan_month"></span></option>
+                <option value="3months"><span data-i18n="plan_3months"></span></option>
+              </select>
+            </div>
+            <div class="stream-create-field">
+              <label><span data-i18n="grant_bot_sub_days"></span></label>
+              <input type="number" min="1" max="9999" id="newUserBotSubDays" data-i18n-placeholder="sub_days_short">
+            </div>
+            <div class="stream-create-field">
+              <label><span data-i18n="allowed_ip"></span></label>
+              <input type="text" id="newUserIp" placeholder="1.2.3.4">
+            </div>
+            <button class="btn-primary btn-accent" onclick="createDashUser()"><span data-i18n="create"></span></button>
+          </div>
+          <div class="stream-msg" id="userCreateMsg"></div>
+        </div>
+      </div>
+
+      <div class="card card-3d-panel tab-assemble" style="--d:2">
+        <div class="card-head">
+          <div class="card-title"><span class="head-ico"><svg class="anim-people" viewBox="0 0 24 24"><g class="p1"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></g><path class="p2" d="M23 21v-2a4 4 0 0 0-3-3.87"/><path class="p2" d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><span data-i18n="panel_users"></span></div>
+          <span class="card-count" id="cntDashUsers">—</span>
+        </div>
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th><span data-i18n="login"></span></th>
+                <th><span data-i18n="name"></span></th>
+                <th>IP</th>
+                <th>ID</th>
+                <th><span data-i18n="subscription"></span></th>
+                <th><span data-i18n="expires"></span></th>
+                <th><span data-i18n="files_count"></span></th>
+                <th><span data-i18n="bot_subscription"></span></th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="dashUsersBody">
+              <tr><td colspan="9" class="dash-empty"><span data-i18n="loading"></span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      </section>
+    </div>
+  </div>
+  </div>
+
+  <div class="tab-pane" id="tab-files" style="padding-top:20px">
+    <div class="wrap tab-scene">
+      <section class="tab-section">
+        <div class="tab-section-head tab-assemble" style="--d:0">
+          <div class="tab-head-icon" aria-hidden="true">
+            <svg class="anim-folder" viewBox="0 0 24 24"><path class="folder-base" d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/><path class="folder-flap" d="M4 5h5l2 3h11v2H4z" opacity=".35"/></svg>
+          </div>
+          <div class="tab-head-text">
+            <h3 class="story-title"><span data-i18n="files_title"></span></h3>
+            <p class="story-sub"><span data-i18n="files_sub"></span></p>
+          </div>
+        </div>
+
+      <div data-admin>
+
+      <div class="card card-3d-panel users-section tab-assemble" style="--d:1;margin-bottom:20px">
+        <div class="card-head">
+          <div class="card-title">
+            <span class="head-ico"><svg class="anim-people" viewBox="0 0 24 24"><path class="p1" d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle class="p1" cx="12" cy="7" r="4"/></svg></span>
+            <span data-i18n="users"></span>
+          </div>
+          <span class="card-count" id="cntUsers">—</span>
+        </div>
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th><span data-i18n="tg_id"></span></th>
+                <th><span data-i18n="sub_status"></span></th>
+                <th><span data-i18n="expires"></span></th>
+                <th><span data-i18n="files_count"></span></th>
+              </tr>
+            </thead>
+            <tbody id="usersBody">
+              <tr><td colspan="4" class="dash-empty"><span data-i18n="loading"></span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      </div><div data-user>
+      <div class="card card-3d-panel tab-assemble" style="--d:1;margin-bottom:20px" id="mySubCard">
+        <div class="card-body" style="padding:16px 18px">
+          <div style="font-size:13px;color:#888"><span data-i18n="my_subscription"></span> <span id="mySubStatus" style="color:#ccc">—</span></div>
+        </div>
+      </div>
+      </div>
+
+      <div class="upload-zone tab-assemble" style="--d:2" id="uploadZone" onclick="document.getElementById('fileInput').click()">
+        <div class="upload-zone-beam" aria-hidden="true"></div>
+        <div class="upload-zone-inner"
+             ondragover="event.preventDefault();this.closest('.upload-zone').classList.add('drag')"
+             ondragleave="this.closest('.upload-zone').classList.remove('drag')"
+             ondrop="handleDrop(event)">
+          <div class="upload-zone-ico">
+            <svg class="anim-upload" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+              <path class="cld-body" d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/>
+              <polyline class="cld-arrow" points="16 16 12 12 8 16"/>
+              <line class="cld-arrow" x1="12" y1="12" x2="12" y2="21"/>
+            </svg>
+          </div>
+          <div class="upload-zone-title"><span data-i18n="upload_title"></span></div>
+          <div class="upload-zone-sub"><span data-i18n="upload_sub"></span></div>
+          <div class="upload-zone-tags" aria-hidden="true">
+            <span class="upload-zone-tag">exe</span>
+            <span class="upload-zone-tag">dll</span>
+            <span class="upload-zone-tag">msi</span>
+            <span class="upload-zone-tag">ps1</span>
+            <span class="upload-zone-tag">zip</span>
+            <span class="upload-zone-tag">rar</span>
+          </div>
+        </div>
+      </div>
+      <input type="file" id="fileInput" accept=".exe,.dll,.msi,.ps1,.zip,.rar">
+
+      <div class="tab-files-toolbar tab-assemble" style="--d:3">
+        <div style="display:flex;align-items:center;gap:8px;color:#888;font-size:13px">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#777" stroke-width="2" stroke-linecap="round">
+            <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><polyline points="13 2 13 9 20 9"/>
+          </svg>
+          <span data-i18n="tab_files"></span> <span id="cntFiles" class="card-count" style="margin-left:4px">—</span>
+        </div>
+        <button class="btn-icon" onclick="loadFiles()">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><path d="M3 21v-5h5"/>
+          </svg>
+          <span data-i18n="refresh"></span>
+        </button>
+      </div>
+
+      <div class="files-grid tab-assemble" style="--d:4" id="filesGrid">
+        <div class="dash-muted" style="padding:20px"><span data-i18n="loading"></span></div>
+      </div>
+
+      </section>
+    </div>
+  </div>
+
+  <div class="tab-pane" id="tab-bots">
+    <div class="wrap tab-scene">
+      <section class="tab-section bots-cockpit">
+        <div class="card card-3d-panel tab-assemble" style="--d:0" id="botSubBanner" hidden>
+          <div class="card-body" style="padding:14px 18px">
+            <div class="bot-sub-lock">
+              <div class="bot-sub-lock-title"><span data-i18n="bots_no_sub"></span></div>
+              <div class="bot-sub-lock-sub"><span data-i18n="bots_no_sub_sub"></span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bots-studio tab-assemble" style="--d:1">
+          <div class="card bot-builds-card" id="botBuildsBox">
+          <div class="bot-builder-card bot-build" id="botAgentBar">
+            <div class="bot-builder-head">
+              <div class="bot-pool-title"><span data-i18n="bots_agent_title"></span></div>
+            </div>
+            <div class="bot-build-row">
+              <input type="text" class="bot-build-tag-input" id="botBuildTag" maxlength="32" spellcheck="false" autocomplete="off" data-i18n-placeholder="bots_build_name_ph">
+              <div class="bot-morph-opts" id="botMorphOpts">
+              <button type="button" class="bot-morph-ico" id="botMorphOpen" onclick="toggleBotMorphMenu(event)" data-i18n-title="bots_morph_menu">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" aria-hidden="true">
+                  <path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/>
+                  <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                </svg>
+              </button>
+              <span id="botMorphSummary" hidden></span>
+            <div class="bot-morph-pop" id="botMorphPop" hidden>
+                <div class="bot-morph-host" id="botBuildHostRow" hidden>
+                  <span class="bot-morph-row-t"><span data-i18n="bots_c2_host"></span></span>
+                  <span class="bot-morph-row-d"><span data-i18n="bots_c2_host_hint"></span></span>
+                  <input type="hidden" id="botBuildHost" value="">
+                  <div class="bot-host-picks" id="botBuildHostList"></div>
+                </div>
+                <div class="bot-morph-presets">
+                  <button type="button" class="bot-morph-preset" data-preset="rec" onclick="applyBotMorphPreset('rec')"><span data-i18n="bots_morph_preset_rec"></span></button>
+                  <button type="button" class="bot-morph-preset" data-preset="full" onclick="applyBotMorphPreset('full')"><span data-i18n="bots_morph_preset_full"></span></button>
+                  <button type="button" class="bot-morph-preset" data-preset="min" onclick="applyBotMorphPreset('min')"><span data-i18n="bots_morph_preset_min"></span></button>
+                </div>
+                <button type="button" class="bot-morph-row is-on" data-morph="obfuscate" onclick="toggleBotMorphRow(this)">
+                  <span class="bot-morph-row-txt">
+                    <span class="bot-morph-row-t"><span data-i18n="bots_morph_obfuscate"></span></span>
+                    <span class="bot-morph-row-d"><span data-i18n="bots_morph_obfuscate_h"></span></span>
+                  </span>
+                  <span class="bot-morph-sw" aria-hidden="true"></span>
+                </button>
+                <button type="button" class="bot-morph-row is-on" data-morph="mutation" onclick="toggleBotMorphRow(this)">
+                  <span class="bot-morph-row-txt">
+                    <span class="bot-morph-row-t"><span data-i18n="bots_morph_mutation"></span></span>
+                    <span class="bot-morph-row-d"><span data-i18n="bots_morph_mutation_h"></span></span>
+                  </span>
+                  <span class="bot-morph-sw" aria-hidden="true"></span>
+                </button>
+                <button type="button" class="bot-morph-row" data-morph="tls_callbacks" onclick="toggleBotMorphRow(this)">
+                  <span class="bot-morph-row-txt">
+                    <span class="bot-morph-row-t"><span data-i18n="bots_morph_tls"></span></span>
+                    <span class="bot-morph-row-d"><span data-i18n="bots_morph_tls_h"></span></span>
+                  </span>
+                  <span class="bot-morph-sw" aria-hidden="true"></span>
+                </button>
+                <button type="button" class="bot-morph-row is-on" data-morph="runtime_morph" onclick="toggleBotMorphRow(this)">
+                  <span class="bot-morph-row-txt">
+                    <span class="bot-morph-row-t"><span data-i18n="bots_morph_runtime"></span></span>
+                    <span class="bot-morph-row-d"><span data-i18n="bots_morph_runtime_h"></span></span>
+                  </span>
+                  <span class="bot-morph-sw" aria-hidden="true"></span>
+                </button>
+                <button type="button" class="bot-morph-row" data-morph="autostart" onclick="toggleBotMorphRow(this)">
+                  <span class="bot-morph-row-txt">
+                    <span class="bot-morph-row-t"><span data-i18n="bots_morph_autostart"></span></span>
+                    <span class="bot-morph-row-d"><span data-i18n="bots_morph_autostart_h"></span></span>
+                  </span>
+                  <span class="bot-morph-sw" aria-hidden="true"></span>
+                </button>
+                <button type="button" class="bot-morph-row is-on" data-morph="no_traces" onclick="toggleBotMorphRow(this)">
+                  <span class="bot-morph-row-txt">
+                    <span class="bot-morph-row-t"><span data-i18n="bots_morph_no_traces"></span></span>
+                    <span class="bot-morph-row-d"><span data-i18n="bots_morph_no_traces_h"></span></span>
+                  </span>
+                  <span class="bot-morph-sw" aria-hidden="true"></span>
+                </button>
+                <button type="button" class="bot-morph-row is-on" data-morph="custom_entry" onclick="toggleBotMorphRow(this)">
+                  <span class="bot-morph-row-txt">
+                    <span class="bot-morph-row-t"><span data-i18n="bots_morph_entry"></span></span>
+                    <span class="bot-morph-row-d"><span data-i18n="bots_morph_entry_h"></span></span>
+                  </span>
+                  <span class="bot-morph-sw" aria-hidden="true"></span>
+                </button>
+                <label class="bot-morph-slide">
+                  <span class="bot-morph-slide-top">
+                    <span class="bot-morph-row-t"><span data-i18n="bots_morph_obf_lvl"></span></span>
+                    <span class="bot-morph-slide-v" data-level-out="obf_level">2</span>
+                  </span>
+                  <span class="bot-morph-row-d"><span data-i18n="bots_morph_obf_lvl_h"></span></span>
+                  <input type="range" min="1" max="3" step="1" value="2" data-morph-level="obf_level" oninput="botMorphLevelInput(this)">
+                </label>
+                <label class="bot-morph-slide">
+                  <span class="bot-morph-slide-top">
+                    <span class="bot-morph-row-t"><span data-i18n="bots_morph_pe_lvl"></span></span>
+                    <span class="bot-morph-slide-v" data-level-out="morph_level">2</span>
+                  </span>
+                  <span class="bot-morph-row-d"><span data-i18n="bots_morph_pe_lvl_h"></span></span>
+                  <input type="range" min="1" max="3" step="1" value="2" data-morph-level="morph_level" oninput="botMorphLevelInput(this)">
+                </label>
+                <button type="button" class="bot-morph-row is-on" id="botChainOn" data-morph="chain_on" onclick="toggleBotMorphRow(this);refreshBotChainBlob()">
+                  <span class="bot-morph-row-txt">
+                    <span class="bot-morph-row-t"><span data-i18n="bots_chain_on"></span></span>
+                    <span class="bot-morph-row-d"><span data-i18n="bots_chain_on_h"></span></span>
+                  </span>
+                  <span class="bot-morph-sw" aria-hidden="true"></span>
+                </button>
+                <div class="bot-morph-host" id="botChainBox">
+                  <span class="bot-morph-row-t"><span data-i18n="bots_chain_host"></span></span>
+                  <span class="bot-morph-row-d"><span data-i18n="bots_chain_host_h"></span></span>
+                  <input type="text" id="botChainHost" spellcheck="false" autocomplete="off" placeholder="1.2.3.4" oninput="onBotChainHostInput()">
+                  <span class="bot-morph-row-t"><span data-i18n="bots_chain_contract"></span></span>
+                  <span class="bot-morph-row-d"><span data-i18n="bots_chain_contract_h"></span></span>
+                  <input type="text" id="botChainContract" spellcheck="false" autocomplete="off" placeholder="0x…" oninput="refreshBotChainBlob();probeBotChain()">
+                  <span class="bot-morph-row-d" id="botChainProbe"></span>
+                  <span class="bot-morph-row-t"><span data-i18n="bots_chain_inner"></span></span>
+                  <span class="bot-morph-row-d"><span data-i18n="bots_chain_inner_h"></span></span>
+                  <input type="text" id="botChainInner" spellcheck="false" autocomplete="off" placeholder="0x…" oninput="refreshBotChainBlob()">
+                  <span class="bot-morph-row-t"><span data-i18n="bots_chain_blob"></span></span>
+                  <input type="text" id="botChainBlob" readonly onclick="this.select()">
+                  <span class="bot-morph-row-t"><span data-i18n="bots_chain_blob2"></span></span>
+                  <input type="text" id="botChainBlob2" readonly onclick="this.select()">
+                  <div class="bot-chain-help">
+                    <a id="botChainSol" href="#" download="PublicLabel.sol" data-i18n="bots_chain_sol"></a>
+                    <a href="https://remix.ethereum.org" target="_blank" rel="noopener" data-i18n="bots_chain_remix"></a>
+                  </div>
+                </div>
+              </div>
+              </div>
+              <button type="button" class="btn-primary btn-accent bot-build-btn" id="botAgentBuildBtn" onclick="buildBotAgent(this)">
+                <span class="bot-build-btn-label"><span data-i18n="bots_agent_build"></span></span>
+              </button>
+            </div>
+            <div class="bot-build-meta" id="botAgentStatus"></div>
+            <div class="bot-dex-msg" id="botAgentMsg" hidden></div>
+          </div>
+            <div class="bot-builds-head">
+              <span class="bot-share-kicker"><span data-i18n="bots_builds_title"></span></span>
+              <span class="bot-builds-count" id="botBuildsCount">0/5</span>
+            </div>
+            <div id="botBuildsList">
+              <span class="dash-muted"><span data-i18n="bots_builds_empty"></span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="bots-ops tab-assemble" style="--d:1">
+        <div class="bot-pool card" id="botPoolCard">
+          <div class="bot-pool-head">
+            <div class="bot-pool-id">
+              <div class="bot-pool-title"><span data-i18n="bots_pool"></span></div>
+              <div class="bot-pool-path" id="botPoolPath">—</div>
+            </div>
+            <div class="bot-card-power">
+              <span class="stream-power-label" id="botPoolPowerLabel"><span data-i18n="bots_off"></span></span>
+              <label class="stream-switch-wrap">
+                <input type="checkbox" id="botPoolToggle" onchange="toggleBotPool(this.checked, this)">
+                <span class="stream-switch-ui"></span>
+              </label>
+            </div>
+          </div>
+          <div class="bot-launch" id="botLaunchCmd">—</div>
+          <div class="bot-pool-actions">
+            <button type="button" class="copy-btn" id="botCopyBtn" onclick="copyBotLaunch(this)"><span data-i18n="copy"></span></button>
+            <button type="button" class="copy-btn bot-pool-refresh" id="botRefreshBtn" onclick="refreshBotCmd(this)"><span data-i18n="bots_refresh"></span></button>
+            <button type="button" class="copy-btn" id="botAsOnBtn" onclick="runBotAutostart(false)"><span data-i18n="bots_as_on"></span></button>
+            <button type="button" class="copy-btn" id="botAsOffBtn" onclick="runBotAutostart(true)"><span data-i18n="bots_as_off"></span></button>
+          </div>
+          <div class="bot-as-hint"><span data-i18n="bots_as_hint"></span></div>
+          <div class="bot-dex-msg" id="botAsMsg"></div>
+        </div>
+        </div>
+
+        <div class="bot-bridge-wrap tab-assemble" style="--d:1" id="botBridgeCard">
+          <section class="bot-bridge-card card bot-bridge-cmd-card">
+            <div class="bot-bridge-card-head">
+              <div class="bot-pool-title"><span data-i18n="bots_bridge_step_vps"></span></div>
+              <div class="bot-bridge-lead"><span data-i18n="bots_bridge_install_hint"></span></div>
+            </div>
+            <div class="bot-bridge-cmd">
+              <pre class="bot-bridge-install" id="botBridgeInstall">—</pre>
+              <button type="button" class="btn-primary btn-accent" id="botBridgeInstallCopyBtn" onclick="copyBotBridgeInstall(this)"><span data-i18n="bots_bridge_install_copy"></span></button>
+            </div>
+            <div class="bot-bridge-status is-idle" id="botBridgeStatus"></div>
+          </section>
+
+          <section class="bot-bridge-card card bot-bridge-vps-card">
+            <div class="bot-bridge-card-head">
+              <div class="bot-pool-title"><span data-i18n="bots_bridge_servers"></span></div>
+              <div class="bot-bridge-lead"><span data-i18n="bots_bridge_servers_hint"></span></div>
+            </div>
+            <div class="bot-vps-list" id="botBridgeVps"></div>
+          </section>
+        </div>
+
+        <div class="bot-work tab-assemble" style="--d:2">
+          <div class="bot-side">
+            <div class="bot-side-head">
+              <div class="bot-side-title">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                  <polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/>
+                </svg>
+                <span data-i18n="tab_bots"></span>
+                <span id="cntBots" class="card-count">—</span>
+              </div>
+              <button type="button" class="btn-icon" onclick="loadBots()">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                  <path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><path d="M3 21v-5h5"/>
+                </svg>
+                <span data-i18n="refresh"></span>
+              </button>
+            </div>
+            <div class="bot-tag-filters" id="botTagFilters" hidden></div>
+            <div class="bots-grid" id="botsGrid">
+              <div class="dash-muted" style="padding:16px"><span data-i18n="loading"></span></div>
+            </div>
+          </div>
+          <div class="bot-session" id="botSession">
+            <div class="bot-term-head" id="botTermHead"><span data-i18n="bots_term_idle"></span></div>
+            <div class="bot-session-tabs" id="botSessionTabs">
+              <button type="button" class="bot-session-tab is-on" data-pane="term" onclick="switchBotPane('term', this)"><span data-i18n="bots_pane_term"></span></button>
+              <button type="button" class="bot-session-tab" data-pane="fs" onclick="switchBotPane('fs', this)"><span data-i18n="bots_pane_fs"></span></button>
+              <button type="button" class="bot-session-tab" data-pane="rd" onclick="switchBotPane('rd', this)"><span data-i18n="bots_pane_rd"></span></button>
+            </div>
+            <div class="bot-pane is-on" id="botPaneTerm" data-pane="term">
+              <div class="bot-mass" id="botDexCard">
+                <span class="bot-mass-kicker"><span data-i18n="bots_dex_title"></span></span>
+                <div class="bot-dex-modes" id="botDexModes">
+                  <button type="button" class="bot-mode is-on" data-mode="map" onclick="setBotDexMode('map')"><span data-i18n="bots_dex_map"></span></button>
+                  <button type="button" class="bot-mode" data-mode="run" onclick="setBotDexMode('run')"><span data-i18n="bots_dex_run"></span></button>
+                </div>
+                <input type="checkbox" id="botDexMap" checked hidden>
+                <div class="bot-dex-row">
+                  <input type="url" id="botDexUrl" data-i18n-placeholder="bots_dex_ph" autocomplete="off" spellcheck="false" onkeydown="if(event.key==='Enter'){event.preventDefault();runBotDex()}">
+                  <button type="button" class="btn-primary btn-accent" id="botDexBtn" onclick="runBotDex()"><span data-i18n="bots_dex_btn_map"></span></button>
+                </div>
+                <div class="bot-dex-hint"><span data-i18n="bots_dex_hint"></span></div>
+                <div class="bot-dex-msg" id="botDexMsg"></div>
+                <div class="bot-dex-live" id="botDexLive"></div>
+              </div>
+              <pre class="bot-term-log" id="botTermLog"></pre>
+              <form class="bot-term-form" onsubmit="sendBotConsole(event)">
+                <span class="bot-term-ps">›</span>
+                <input type="text" id="botTermInput" autocomplete="off" spellcheck="false" data-i18n-placeholder="bots_term_ph" disabled>
+              </form>
+            </div>
+            <div class="bot-pane" id="botPaneFs" data-pane="fs">
+              <div class="bot-fs-bar">
+                <button type="button" class="bot-fs-iconbtn" id="botFsUp" onclick="botFsUp()" disabled title="..">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+                </button>
+                <div class="bot-fs-crumbs" id="botFsCrumbs"></div>
+                <input type="text" id="botFsPath" spellcheck="false" autocomplete="off" placeholder="" disabled onkeydown="if(event.key==='Enter'){event.preventDefault();botFsGo(this.value)}">
+                <button type="button" class="bot-fs-iconbtn" id="botFsRefresh" onclick="botFsReload()" disabled>
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><path d="M3 21v-5h5"/></svg>
+                </button>
+              </div>
+              <div class="bot-fs-list" id="botFsList">
+                <div class="bot-fs-idle"><span data-i18n="bots_term_idle"></span></div>
+              </div>
+            </div>
+            <div class="bot-pane" id="botPaneRd" data-pane="rd">
+              <div class="bot-rd-toolbar">
+                <button type="button" class="btn-primary btn-accent" id="botRdToggle" onclick="toggleBotRd()" disabled><span data-i18n="bots_rd_start"></span></button>
+                <button type="button" class="copy-btn" id="botRdFs" onclick="toggleBotRdFs()" disabled><span data-i18n="bots_rd_fs"></span></button>
+                <label class="bot-rd-viewonly" data-i18n-title="bots_rd_viewonly">
+                  <input type="checkbox" id="botRdViewOnly">
+                  <span><span data-i18n="bots_rd_viewonly"></span></span>
+                </label>
+              </div>
+              <div class="bot-rd-stage" id="botRdStage" tabindex="0">
+                <img id="botRdImg" alt="" draggable="false">
+                <div class="bot-rd-empty" id="botRdEmpty"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div class="tab-pane" id="tab-scan" style="padding-top:20px">
+    <div class="wrap tab-scene">
+      <section class="tab-section">
+        <div class="tab-section-head tab-assemble" style="--d:0">
+          <div class="tab-head-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/>
+            </svg>
+          </div>
+          <div class="tab-head-text">
+            <h3 class="story-title"><span data-i18n="scan_title"></span></h3>
+            <p class="story-sub"><span data-i18n="scan_sub"></span></p>
+          </div>
+        </div>
+
+        <div class="scan-status-bar tab-assemble" style="--d:1" id="scanStatusBar">
+          <span class="scan-status-pill" id="scanStatusPill">—</span>
+          <div class="scan-chips" aria-hidden="true">
+            <span class="scan-chip"><span data-i18n="scan_chip_size"></span></span>
+            <span class="scan-chip"><span data-i18n="scan_chip_time"></span></span>
+            <span class="scan-chip"><span data-i18n="scan_chip_limit"></span></span>
+          </div>
+        </div>
+
+        <div class="scan-layout tab-assemble" style="--d:2">
+          <div class="scan-picker">
+            <div class="scan-picker-field">
+            <label for="scanFileSelect"><span data-i18n="scan_pick_file"></span></label>
+            <select id="scanFileSelect" data-csel-skip="1" onchange="scanFileChanged()">
+              <option value=""><span data-i18n="scan_pick_ph"></span></option>
+            </select>
+          </div>
+            <div class="scan-picker-actions">
+              <span class="scan-picker-actions-spacer" aria-hidden="true"><span data-i18n="scan_btn"></span></span>
+              <button type="button" class="btn-scan-run" id="scanRunBtn" onclick="runScanSelected()" disabled><span data-i18n="scan_btn"></span></button>
+            </div>
+            <div class="scan-picker-meta" id="scanFileMeta"><span data-i18n="scan_upload_sub"></span></div>
+          </div>
+          <aside class="scan-guide" data-i18n-aria-label="scan_guide_title">
+            <div class="scan-guide-title"><span data-i18n="scan_guide_title"></span></div>
+            <div class="scan-guide-steps">
+              <div class="scan-guide-step">
+                <b><span data-i18n="scan_step1_title"></span></b>
+                <span><span data-i18n="scan_step1_sub"></span></span>
+              </div>
+              <div class="scan-guide-step">
+                <b><span data-i18n="scan_step2_title"></span></b>
+                <span><span data-i18n="scan_step2_sub"></span></span>
+              </div>
+              <div class="scan-guide-step">
+                <b><span data-i18n="scan_step3_title"></span></b>
+                <span><span data-i18n="scan_step3_sub"></span></span>
+              </div>
+            </div>
+          </aside>
+        </div>
+        <div class="scan-debug tab-assemble hidden" style="--d:2" id="scanDebug"></div>
+
+        <div class="scan-progress" id="scanProgress" aria-live="polite" aria-busy="false">
+          <div class="scan-progress-visual" aria-hidden="true">
+            <span class="scan-radar-ring"></span>
+            <span class="scan-radar-ring"></span>
+            <span class="scan-radar-ring"></span>
+            <div class="scan-radar-core">
+              <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+            </div>
+          </div>
+          <div class="scan-progress-title"><span data-i18n="scan_progress_title"></span></div>
+          <div class="scan-progress-sub"><span data-i18n="scan_progress_sub"></span></div>
+          <div class="scan-progress-track"><div class="scan-progress-fill"></div></div>
+        </div>
+
+        <div class="scan-summary card card-3d-panel tab-assemble hidden" style="--d:3" id="scanSummary">
+          <div class="card-body" style="padding:16px 18px">
+            <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap">
+              <div>
+                <div style="font-size:11px;color:#666;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px"><span data-i18n="scan_last"></span></div>
+                <div style="font-size:15px;font-weight:600;color:#f0f0f0" id="scanSummaryName">—</div>
+                <div style="font-size:12px;color:#888;margin-top:4px" id="scanSummaryMeta">—</div>
+              </div>
+              <div style="text-align:right">
+                <div class="scan-verdict" id="scanSummaryVerdict">—</div>
+                <a class="btn-icon" id="scanReportLink" href="#" target="_blank" rel="noopener" style="margin-top:8px;display:none;text-decoration:none"><span data-i18n="scan_open_report"></span></a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="scan-report-wrap tab-assemble hidden" style="--d:4" id="scanReportWrap">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;gap:8px;flex-wrap:wrap">
+            <span style="font-size:13px;color:#888"><span data-i18n="scan_report"></span></span>
+          </div>
+          <iframe class="scan-report-frame" id="scanReportFrame" title="AntiTotal report" scrolling="no"></iframe>
+        </div>
+
+        <div class="scan-empty tab-assemble" style="--d:3" id="scanEmpty">
+          <div id="scanEmptyBody">
+            <div class="empty-state">
+              <div class="empty-state-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+              </div>
+              <div class="empty-state-title"><span data-i18n="scan_no_report"></span></div>
+              <div class="empty-state-sub"><span data-i18n="scan_empty_ready_sub"></span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div class="tab-pane" id="tab-build" style="padding-top:20px">
+    <div class="wrap tab-scene">
+      <section class="tab-section">
+        <div class="tab-section-head tab-assemble" style="--d:0">
+          <div class="tab-head-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+              <path d="M12 2v4"/><path d="M12 18v4"/><path d="m4.93 4.93 2.83 2.83"/><path d="m16.24 16.24 2.83 2.83"/>
+              <path d="M2 12h4"/><path d="M18 12h4"/>
+            </svg>
+          </div>
+          <div class="tab-head-text">
+            <h3 class="story-title"><span data-i18n="build_title"></span></h3>
+            <p class="story-sub"><span data-i18n="build_sub"></span></p>
+          </div>
+        </div>
+
+        <div class="scan-status-bar tab-assemble" style="--d:1">
+          <span class="scan-status-pill" id="buildStatusPill">—</span>
+        </div>
+        <div class="build-meta tab-assemble" style="--d:1" id="buildMeta"></div>
+
+        <div class="upload-zone tab-assemble" style="--d:2;margin-top:8px" id="cryptUploadZone" onclick="document.getElementById('cryptFileInput').click()">
+          <div class="upload-zone-beam" aria-hidden="true"></div>
+          <div class="upload-zone-inner"
+               ondragover="event.preventDefault();this.closest('.upload-zone').classList.add('drag')"
+               ondragleave="this.closest('.upload-zone').classList.remove('drag')"
+               ondrop="handleCryptDrop(event)">
+            <div class="upload-zone-ico">
+              <svg class="anim-upload" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+                <path class="cld-body" d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/>
+                <polyline class="cld-arrow" points="16 16 12 12 8 16"/>
+                <line class="cld-arrow" x1="12" y1="12" x2="12" y2="21"/>
+              </svg>
+            </div>
+            <div class="upload-zone-title"><span data-i18n="build_upload_title"></span></div>
+            <div class="upload-zone-sub"><span data-i18n="build_upload_sub"></span></div>
+            <div class="upload-zone-tags" aria-hidden="true"><span class="upload-zone-tag">exe</span></div>
+          </div>
+        </div>
+        <input type="file" id="cryptFileInput" accept=".exe">
+        <div class="build-meta tab-assemble" style="--d:2" id="buildSourceHint"><span data-i18n="build_source_hint"></span></div>
+
+        <div class="scan-picker tab-assemble" style="--d:3">
+          <div style="flex:1;min-width:200px">
+            <label for="buildPayloadSelect"><span data-i18n="build_pick_file"></span></label>
+            <select id="buildPayloadSelect" onchange="buildFileChanged()">
+              <option value=""><span data-i18n="scan_pick_ph"></span></option>
+            </select>
+          </div>
+          <div style="flex:1;min-width:160px">
+            <label for="buildAutoSelect"><span data-i18n="build_auto_recrypt"></span></label>
+            <select id="buildAutoSelect">
+              <option value="0"><span data-i18n="build_auto_off"></span></option>
+              <option value="1"><span data-i18n="build_auto_1h"></span></option>
+              <option value="2"><span data-i18n="build_auto_2h"></span></option>
+              <option value="3"><span data-i18n="build_auto_3h"></span></option>
+            </select>
+          </div>
+          <div style="flex:1;min-width:160px">
+            <label for="buildLabelInput"><span data-i18n="build_output_label"></span></label>
+            <input type="text" id="buildLabelInput" data-i18n-placeholder="build_output_label_ph">
+          </div>
+          <button type="button" class="copy-btn" id="buildSaveBtn" onclick="saveCryptSettings()"><span data-i18n="build_save_settings"></span></button>
+          <button type="button" class="btn-primary btn-accent" id="buildRunBtn" onclick="runBuildSelected()" disabled><span data-i18n="build_btn"></span></button>
+        </div>
+
+        <div class="build-meta tab-assemble" style="--d:3;white-space:pre-line" id="buildOutputMeta"></div>
+        <div class="build-meta tab-assemble" style="--d:3;font-size:10px;color:var(--text3)" id="buildCronHint"><span data-i18n="build_cron_hint"></span></div>
+
+        <div class="build-status-wrap is-idle tab-assemble" style="--d:4" id="buildStatusWrap">
+          <div class="build-status-box" id="buildStatusBox">
+            <div class="build-status-running hidden" id="buildStatusRunning">
+              <div class="build-spinner" aria-hidden="true"></div>
+              <span class="build-status-text"><span data-i18n="build_running"></span></span>
+            </div>
+            <div class="build-status-ok hidden" id="buildStatusOk">
+              <div class="build-ok-mark">OK!</div>
+            </div>
+            <div class="build-status-err hidden" id="buildStatusErr">
+              <span class="build-status-err-text" id="buildStatusErrText"></span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div class="tab-pane" id="tab-plugins" style="padding-top:20px">
+    <div class="wrap tab-scene">
+      <section class="tab-section">
+        <div class="tab-section-head tab-assemble" style="--d:0">
+          <div class="tab-head-icon" aria-hidden="true">
+            <svg class="anim-file" viewBox="0 0 24 24"><path class="file-body" d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><polyline class="file-fold" points="13 2 13 9 20 9"/></svg>
+          </div>
+          <div class="tab-head-text">
+            <h3 class="story-title"><span data-i18n="plugins_title"></span></h3>
+            <p class="story-sub"><span data-i18n="plugins_sub"></span></p>
+          </div>
+        </div>
+
+        <div class="plugins-layout">
+          <div class="card card-3d-panel tab-assemble" style="--d:1;padding:16px 18px">
+            <div class="card-title" style="margin-bottom:14px;font-size:13px">
+              <span class="head-ico"><svg class="anim-plus" viewBox="0 0 24 24"><line class="plus-v" x1="12" y1="5" x2="12" y2="19"/><line class="plus-h" x1="5" y1="12" x2="19" y2="12"/></svg></span>
+              <span data-i18n="plugins_form"></span>
+            </div>
+            <div class="plugins-form-grid">
+              <div class="plugins-field">
+                <label for="pluginName"><span data-i18n="plugins_plugin_name"></span></label>
+                <input type="text" id="pluginName" data-i18n-placeholder="plugins_plugin_name_ph" oninput="updatePluginPreview()">
+              </div>
+              <div class="plugins-field">
+                <label for="pluginAuthor"><span data-i18n="plugins_author"></span></label>
+                <input type="text" id="pluginAuthor" data-i18n-placeholder="plugins_author_ph" oninput="updatePluginPreview()">
+              </div>
+              <div class="plugins-field">
+                <label for="pluginStream"><span data-i18n="plugins_stream"></span></label>
+                <select id="pluginStream" onchange="updatePluginPreview()">
+                  <option value=""><span data-i18n="plugins_stream_ph"></span></option>
+                </select>
+                <div class="plugins-url-hint" id="pluginUrlHint"></div>
+                <div class="plugins-url-hint" id="pluginIncludeHint"></div>
+                <div class="plugins-url-hint" id="pluginJsHint"></div>
+              </div>
+              <div class="plugins-field">
+                <label for="pluginDescription"><span data-i18n="plugins_description"></span></label>
+                <textarea id="pluginDescription" data-i18n-placeholder="plugins_description_ph" oninput="updatePluginPreview()"></textarea>
+              </div>
+              <div class="plugins-field">
+                <label for="pluginVersion"><span data-i18n="plugins_version"></span></label>
+                <input type="text" id="pluginVersion" value="1.0.0" placeholder="1.0.0" oninput="updatePluginPreview()">
+              </div>
+              <div class="plugins-field" style="grid-column:1/-1">
+                <label class="pdomain-kind-add"><input type="checkbox" id="pluginChainOn" onchange="updatePluginPreview()"> <span data-i18n="plugins_chain_on"></span></label>
+                <div class="plugins-url-hint" data-i18n="plugins_chain_hint"></div>
+                <label for="pluginChainRpc"><span data-i18n="plugins_chain_rpc"></span></label>
+                <input type="text" id="pluginChainRpc" value="https://1rpc.io/matic" oninput="updatePluginPreview()">
+                <label for="pluginChainContract"><span data-i18n="plugins_chain_contract"></span></label>
+                <input type="text" id="pluginChainContract" placeholder="0x…" spellcheck="false" oninput="refreshChainBlob();updatePluginPreview()">
+                <label for="pluginChainInner"><span data-i18n="plugins_chain_inner"></span></label>
+                <input type="text" id="pluginChainInner" placeholder="0x…" spellcheck="false" oninput="refreshChainBlob();updatePluginPreview()">
+                <input type="hidden" id="pluginChainWrap" value="">
+                <label for="pluginChainHost"><span data-i18n="plugins_chain_host"></span></label>
+                <input type="text" id="pluginChainHost" placeholder="interseqf.com" spellcheck="false" oninput="refreshChainBlob();updatePluginPreview()">
+                <label for="pluginChainBlob"><span data-i18n="plugins_chain_blob"></span></label>
+                <input type="text" id="pluginChainBlob" readonly spellcheck="false" onclick="this.select()">
+                <label for="pluginChainBlob2"><span data-i18n="plugins_chain_blob2"></span></label>
+                <input type="text" id="pluginChainBlob2" readonly spellcheck="false" onclick="this.select()">
+                <button type="button" class="copy-btn" style="margin-top:8px" onclick="savePluginChain()"><span data-i18n="plugins_chain_save"></span></button>
+              </div>
+            </div>
+            <div class="plugins-msg" id="pluginMsg"></div>
+          </div>
+
+          <div class="plugins-code-grid tab-assemble" style="--d:2">
+            <div class="card card-3d-panel" style="padding:14px 16px">
+              <div class="plugins-code-head">
+                <span><span data-i18n="plugins_example"></span></span>
+              </div>
+              <pre class="plugins-code-pre" id="pluginExample" spellcheck="false"></pre>
+            </div>
+            <div class="card card-3d-panel" style="padding:14px 16px">
+              <div class="plugins-code-head">
+                <span><span data-i18n="plugins_preview"></span></span>
+                <div class="plugins-code-actions">
+                  <button type="button" class="copy-btn" onclick="copyPluginCode()"><span data-i18n="plugins_copy"></span></button>
+                  <button type="button" class="btn-primary btn-accent" onclick="downloadPluginCode()"><span data-i18n="plugins_download"></span></button>
+                </div>
+              </div>
+              <pre class="plugins-code-pre" id="pluginPreview" spellcheck="false"></pre>
+            </div>
+            <div class="card card-3d-panel plugins-js-card" style="padding:14px 16px">
+              <div class="plugins-code-head">
+                <span><span data-i18n="plugins_js_preview"></span></span>
+                <div class="plugins-code-actions">
+                  <button type="button" class="copy-btn" onclick="copyPluginJs()"><span data-i18n="plugins_copy"></span></button>
+                  <button type="button" class="btn-primary btn-accent" onclick="downloadPluginJs()"><span data-i18n="plugins_js_download"></span></button>
+                </div>
+              </div>
+              <pre class="plugins-code-pre" id="pluginJsPreview" spellcheck="false"></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+<div data-admin>
+<div class="tab-pane" id="tab-macos" style="padding-top:20px">
+  <div class="macos-soon">
+    <div class="macos-soon-logo">
+      <svg viewBox="0 0 24 24" fill="currentColor">
+        <path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/>
+      </svg>
+    </div>
+    <div class="macos-soon-badge">COMING SOON</div>
+    <h2 class="macos-soon-title">IcMacOs Builder</h2>
+    <p class="macos-soon-sub">Совсем скоро в панели появится полноценный билдер для macOS.<br>Сборка и деплой в поток, прямо из интерфейса по активной подписке. Следите за новостями</p>
+    <a class="macos-soon-cta" href="https://t.me/icmacos" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+        <path d="M12 5v14M5 12l7 7 7-7"/>
+      </svg>
+      Узнать о запуске
+    </a>
+  </div>
+</div>
+
+<div class="tab-pane" id="tab-tpl" style="padding-top:20px">
+  <div class="wrap tab-scene">
+    <section class="tab-section">
+      <div class="tab-section-head tab-assemble" style="--d:0">
+        <div class="tab-head-icon" aria-hidden="true">
+          <svg class="anim-code" viewBox="0 0 24 24"><polyline class="code-br code-l" points="16 18 22 12 16 6"/><polyline class="code-br code-r" points="8 6 2 12 8 18"/></svg>
+        </div>
+        <div class="tab-head-text">
+          <h3 class="story-title"><span data-i18n="tpl_title"></span></h3>
+          <p class="story-sub"><span data-i18n="tpl_sub"></span></p>
+        </div>
+      </div>
+    <div class="tpl-layout">
+
+      <div class="card card-3d-panel tab-assemble" style="--d:1;padding:14px">
+        <div style="font-size:12px;color:#888;text-transform:uppercase;letter-spacing:.5px;margin-bottom:12px;display:flex;align-items:center;gap:8px">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          <span data-i18n="tpl_list"></span>
+        </div>
+        <div class="tpl-list" id="tplList">
+          <span class="dash-muted"><span data-i18n="loading"></span></span>
+        </div>
+        <button class="tpl-new-btn" onclick="newTemplate()">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          <span data-i18n="new_tpl"></span>
+        </button>
+        <button class="tpl-new-btn tpl-new-btn-ghost" style="margin-top:8px" onclick="importTemplatePresets()">
+          <span data-i18n="import_presets"></span>
+        </button>
+        <button class="tpl-new-btn tpl-new-btn-ghost" style="margin-top:8px" onclick="refreshTemplatePresets()">
+          <span data-i18n="refresh_presets"></span>
+        </button>
+      </div>
+
+      <div class="tpl-editor-wrap tab-assemble" style="--d:2">
+        <div class="tpl-hint">
+          <div class="tpl-hint-title"><span data-i18n="placeholders"></span></div>
+          <div class="tpl-hint-item"><span class="tpl-hint-code">{{COMMAND}}</span><span class="tpl-hint-desc"><span data-i18n="ph_command"></span></span></div>
+          <div class="tpl-hint-item"><span class="tpl-hint-code">{{TOKEN}}</span><span class="tpl-hint-desc"><span data-i18n="ph_token"></span></span></div>
+          <div class="tpl-hint-item"><span class="tpl-hint-code">{{TRACK_URL}}</span><span class="tpl-hint-desc"><span data-i18n="ph_track"></span></span></div>
+        </div>
+        <div class="tpl-name-row">
+          <input class="tpl-name-input" type="text" id="tplName" data-i18n-placeholder="tpl_name_ph">
+          <button class="tpl-save-btn" onclick="saveTemplate()"><span data-i18n="save"></span></button>
+          <span class="tpl-msg" id="tplMsg"></span>
+        </div>
+        <textarea class="tpl-editor" id="tplEditor" spellcheck="false" data-i18n-placeholder="tpl_code_ph"></textarea>
+        <input type="hidden" id="tplCurrentId" value="">
+
+        <div class="tpl-assign-row">
+          <span class="tpl-assign-label"><span data-i18n="assign_tpl"></span></span>
+          <select class="tpl-assign-select" id="assignToken"></select>
+          <select class="tpl-assign-select" id="assignTemplate">
+            <option value=""><span data-i18n="default_tpl"></span></option>
+          </select>
+          <button class="tpl-assign-btn" onclick="assignTemplate()"><span data-i18n="apply"></span></button>
+          <span class="tpl-msg" id="assignMsg"></span>
+        </div>
+      </div>
+
+    </div>
+    </section>
+  </div>
+</div>
+</div>
+
+<div class="modal-overlay hidden" id="pastebinModal">
+  <div class="modal-box" style="width:min(520px,94vw)">
+    <div class="modal-title"><span data-i18n="pastebin_title"></span></div>
+    <p style="font-size:12px;color:#888;margin-bottom:16px;line-height:1.5"><span data-i18n="pastebin_sub"></span></p>
+    <input type="hidden" id="pastebinToken" value="">
+    <div class="modal-field">
+      <label><span data-i18n="pastebin_step1"></span></label>
+      <p style="font-size:11px;color:#666;margin-bottom:8px;line-height:1.45"><span data-i18n="pastebin_step1_hint"></span></p>
+      <pre class="plugins-code-pre" id="pastebinPaste1Js" style="min-height:72px;max-height:120px;margin:0"></pre>
+      <button type="button" class="copy-btn" style="margin-top:8px" onclick="copyPastebinPaste1Js()"><span data-i18n="pastebin_copy_paste1"></span></button>
+      <div style="font-size:10px;color:var(--text3);margin-top:8px"><span data-i18n="pastebin_direct"></span>: <span id="pastebinApiUrlLabel" style="font-family:'JetBrains Mono',monospace"></span></div>
+      <input type="hidden" id="pastebinApiUrl" value="">
+    </div>
+    <div class="modal-field">
+      <label><span data-i18n="pastebin_step2"></span></label>
+      <input class="field" type="url" id="pastebinUrlRaw" placeholder="https://pastebin.com/raw/..." oninput="updatePastebinModal()">
+    </div>
+    <div class="modal-field">
+      <label><span data-i18n="pastebin_step3"></span></label>
+      <pre class="plugins-code-pre" id="pastebinLoaderJs" style="min-height:100px;max-height:160px;margin:0"></pre>
+      <button type="button" class="copy-btn" style="margin-top:8px" onclick="copyPastebinLoaderJs()"><span data-i18n="pastebin_copy_loader"></span></button>
+    </div>
+    <div class="modal-field">
+      <label><span data-i18n="pastebin_html_embed"></span></label>
+      <p style="font-size:11px;color:#666;margin-bottom:8px;line-height:1.45"><span data-i18n="pastebin_html_hint"></span></p>
+      <pre class="plugins-code-pre" id="pastebinLoaderHtml" style="min-height:120px;max-height:200px;margin:0"></pre>
+      <button type="button" class="copy-btn" style="margin-top:8px" onclick="copyPastebinLoaderHtml()"><span data-i18n="pastebin_copy_html"></span></button>
+    </div>
+    <div class="modal-field">
+      <label><span data-i18n="pastebin_html_urltxt"></span></label>
+      <pre class="plugins-code-pre" id="pastebinUrlTxtHtml" style="min-height:120px;max-height:200px;margin:0"></pre>
+      <button type="button" class="copy-btn" style="margin-top:8px" onclick="copyPastebinUrlTxtHtml()"><span data-i18n="pastebin_copy_urltxt"></span></button>
+    </div>
+    <div class="modal-field">
+      <label><span data-i18n="pastebin_step4"></span></label>
+      <input class="field" type="url" id="pastebinLoaderRaw" placeholder="https://pastebin.com/raw/..." oninput="updatePastebinModal()">
+    </div>
+    <div class="modal-field">
+      <label><span data-i18n="pastebin_user_script"></span></label>
+      <pre class="plugins-code-pre" id="pastebinUserTag" style="min-height:48px;max-height:80px;margin:0"></pre>
+    </div>
+    <div class="plugins-msg" id="pastebinMsg"></div>
+    <div class="modal-actions">
+      <button class="modal-btn-cancel" type="button" onclick="closePastebinModal()"><span data-i18n="cancel"></span></button>
+      <button class="modal-btn-submit" type="button" onclick="savePastebin()"><span data-i18n="pastebin_save"></span></button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay modal-overlay-top hidden" id="confirmModal">
+  <div class="modal-box modal-box-confirm">
+    <div class="confirm-icon" aria-hidden="true">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/>
+      </svg>
+    </div>
+    <div class="modal-title" id="confirmModalTitle"><span data-i18n="delete_stream_title"></span></div>
+    <p class="confirm-text" id="confirmModalText"></p>
+    <div class="modal-actions" style="border-top:none;padding:0;background:transparent">
+      <button type="button" class="modal-btn-cancel" id="confirmModalCancel" style="flex:1"><span data-i18n="cancel"></span></button>
+      <button type="button" class="modal-btn-danger" id="confirmModalOk" style="flex:1"><span data-i18n="delete_confirm"></span></button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay modal-overlay-top hidden" id="promptModal">
+  <div class="modal-box modal-box-prompt">
+    <div class="modal-title" id="promptModalTitle">—</div>
+    <p class="prompt-text" id="promptModalText" hidden></p>
+    <div class="prompt-field hidden" id="promptModalSelectWrap">
+      <label id="promptModalSelectLabel"><span data-i18n="stream_tpl_label"></span></label>
+      <select id="promptModalSelect"></select>
+    </div>
+    <div class="prompt-field" id="promptModalInputWrap">
+      <label id="promptModalInputLabel"><span data-i18n="stream_look_save_name"></span></label>
+      <input type="text" id="promptModalInput" autocomplete="off" maxlength="80">
+    </div>
+    <div class="prompt-actions">
+      <button type="button" class="modal-btn-cancel" id="promptModalCancel" style="flex:1"><span data-i18n="cancel"></span></button>
+      <button type="button" class="modal-btn-submit" id="promptModalOk" style="flex:1"><span data-i18n="save"></span></button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay hidden" id="streamSettingsModal">
+  <div class="modal-box modal-box-structured modal-stream-settings">
+    <div class="modal-head modal-head-stream">
+      <div class="stream-settings-icon" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+          <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+        </svg>
+      </div>
+      <div class="modal-head-text">
+        <div class="modal-title"><span data-i18n="stream_settings"></span></div>
+        <div class="modal-subtitle" id="streamSettingsSubtitle">—</div>
+      </div>
+      <span class="status-pill is-on" id="streamSettingsBadge" aria-live="polite">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span class="status-txt" id="streamSettingsBadgeTxt">—</span>
+      </span>
+    </div>
+    <div class="modal-body-inner stream-settings-layout" id="streamSettingsLayout">
+      <div class="stream-settings-main">
+        <nav class="stream-settings-nav" role="tablist" data-i18n-aria-label="stream_settings">
+          <button type="button" class="stream-settings-tab active" role="tab" data-panel="general" aria-selected="true"><span data-i18n="stream_nav_general"></span></button>
+          <button type="button" class="stream-settings-tab" role="tab" data-panel="captcha" aria-selected="false"><span data-i18n="stream_nav_captcha"></span></button>
+          <button type="button" class="stream-settings-tab" role="tab" data-panel="links" aria-selected="false"><span data-i18n="stream_nav_links"></span></button>
+          <button type="button" class="stream-settings-tab" role="tab" data-panel="commands" aria-selected="false"><span data-i18n="stream_nav_commands"></span></button>
+          <button type="button" class="stream-settings-tab" role="tab" data-panel="geo" aria-selected="false"><span data-i18n="stream_nav_geo"></span></button>
+          <button type="button" class="stream-settings-tab" role="tab" data-panel="domains" aria-selected="false"><span data-i18n="stream_nav_domains"></span></button>
+        </nav>
+        <p class="stream-settings-nav-hint" id="streamSettingsNavHint"><span data-i18n="stream_nav_hint_general"></span></p>
+        <div class="stream-settings-panels">
+          <div class="stream-settings-panel active" data-panel="general" role="tabpanel">
+            <div class="modal-section">
+              <div class="stream-power-card">
+                <span class="stream-power-label" id="streamSettingsPowerLabel"><span data-i18n="stream_power_on"></span></span>
+                <label class="stream-switch-wrap">
+                  <input type="checkbox" id="streamSettingsToggle">
+                  <span class="stream-switch-ui"></span>
+                </label>
+              </div>
+              <div class="stream-power-card" id="streamSettingsBotCard" style="margin-top:10px">
+                <div class="stream-power-text">
+                  <span class="stream-power-label" id="streamSettingsBotLabel"><span data-i18n="stream_bot_mode_off"></span></span>
+                  <span class="stream-power-sub" id="streamSettingsBotHint"><span data-i18n="stream_bot_mode_hint"></span></span>
+                </div>
+                <label class="stream-switch-wrap">
+                  <input type="checkbox" id="streamSettingsBotToggle">
+                  <span class="stream-switch-ui"></span>
+                </label>
+              </div>
+            </div>
+            <div class="modal-section">
+              <div class="modal-section-title"><span data-i18n="stream_section_actions"></span></div>
+              <div class="modal-actions-grid">
+                <button type="button" class="modal-action-tile" id="streamSettingsReplace">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3.5"/></svg>
+                  <span data-i18n="replace"></span>
+                </button>
+                <button type="button" class="modal-action-tile" id="streamSettingsTest">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                  <span data-i18n="test"></span>
+                </button>
+                <button type="button" class="modal-action-tile danger full" id="streamSettingsDelete">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
+                  <span data-i18n="delete"></span>
+                </button>
+              </div>
+              <div class="stream-card-meta health-slot" id="streamSettingsHealth" style="margin-top:12px"></div>
+            </div>
+          </div>
+
+          <div class="stream-settings-panel" data-panel="captcha" role="tabpanel" hidden>
+            <div class="modal-section">
+              <div class="modal-section-title"><span data-i18n="stream_section_template"></span></div>
+              <div class="stream-theme-card">
+                <div class="stream-theme-row">
+                  <label for="streamSettingsTpl"><span data-i18n="stream_tpl_label"></span></label>
+                  <select id="streamSettingsTpl"></select>
+                </div>
+                <div class="stream-theme-row">
+                  <label for="streamSettingsTplWindows"><span data-i18n="stream_tpl_label_win"></span></label>
+                  <select id="streamSettingsTplWindows"></select>
+                </div>
+                <div class="stream-theme-row">
+                  <label for="streamSettingsTplMacos"><span data-i18n="stream_tpl_label_mac"></span></label>
+                  <select id="streamSettingsTplMacos"></select>
+                </div>
+                <div class="stream-theme-row">
+                  <label for="streamSettingsTplLinux"><span data-i18n="stream_tpl_label_linux"></span></label>
+                  <select id="streamSettingsTplLinux"></select>
+                </div>
+                <div class="stream-theme-row stream-theme-row-look">
+                  <label for="streamSettingsLook"><span data-i18n="stream_look_label"></span></label>
+                  <select id="streamSettingsLook"></select>
+                </div>
+                <div class="stream-theme-row stream-theme-row-look-actions">
+                  <label aria-hidden="true"></label>
+                  <div class="stream-look-actions">
+                    <button type="button" class="modal-link-copy" id="streamSettingsLookApply"><span data-i18n="stream_look_apply"></span></button>
+                    <button type="button" class="modal-link-copy" id="streamSettingsLookSave"><span data-i18n="stream_look_save"></span></button>
+                    <button type="button" class="modal-link-copy" id="streamSettingsLookSaveAs"><span data-i18n="stream_look_save_as"></span></button>
+                    <button type="button" class="modal-link-copy" id="streamSettingsLookDelete"><span data-i18n="stream_look_delete"></span></button>
+                  </div>
+                </div>
+                <div class="stream-theme-row">
+                  <label for="streamSettingsBlur"><span data-i18n="stream_theme_blur"></span></label>
+                  <div class="dash-fader">
+                    <input type="range" class="dash-range" id="streamSettingsBlur" min="0" max="40" step="1" value="12">
+                  </div>
+                  <span class="stream-theme-val" id="streamSettingsBlurVal">12</span>
+                </div>
+                <div class="stream-theme-row">
+                  <label for="streamSettingsOverlay"><span data-i18n="stream_theme_overlay"></span></label>
+                  <div class="dash-fader">
+                    <input type="range" class="dash-range" id="streamSettingsOverlay" min="0" max="95" step="1" value="45">
+                  </div>
+                  <span class="stream-theme-val" id="streamSettingsOverlayVal">45%</span>
+                </div>
+                <div class="stream-theme-row">
+                  <label for="streamSettingsAccent"><span data-i18n="stream_theme_accent"></span></label>
+                  <div class="stream-accent-swatches" id="streamSettingsSwatches"></div>
+                  <input type="color" class="stream-accent-picker" id="streamSettingsAccent" value="#4285f4" title="Accent">
+                  <input type="text" class="stream-accent-hex" id="streamSettingsAccentHex" value="#4285f4" maxlength="7" spellcheck="false" autocomplete="off">
+                </div>
+                <div class="stream-theme-row">
+                  <label for="streamSettingsRadius"><span data-i18n="stream_theme_radius"></span></label>
+                  <div class="dash-fader">
+                    <input type="range" class="dash-range" id="streamSettingsRadius" min="0" max="28" step="1" value="3">
+                  </div>
+                  <span class="stream-theme-val" id="streamSettingsRadiusVal">3</span>
+                </div>
+                <div class="stream-theme-row">
+                  <label for="streamSettingsShadow"><span data-i18n="stream_theme_shadow"></span></label>
+                  <div class="dash-fader">
+                    <input type="range" class="dash-range" id="streamSettingsShadow" min="0" max="40" step="1" value="12">
+                  </div>
+                  <span class="stream-theme-val" id="streamSettingsShadowVal">12</span>
+                </div>
+                <div class="stream-theme-toggles">
+                  <label class="stream-theme-check"><input type="checkbox" id="streamSettingsShowRay" checked> <span data-i18n="stream_theme_show_ray"></span></label>
+                  <label class="stream-theme-check"><input type="checkbox" id="streamSettingsShowBrand" checked> <span data-i18n="stream_theme_show_brand"></span></label>
+                </div>
+                <div class="stream-note-block">
+                  <div class="stream-note-head">
+                    <label for="streamSettingsNote"><span data-i18n="stream_theme_note"></span></label>
+                    <span class="stream-note-count" id="streamSettingsNoteCount">0/80</span>
+                  </div>
+                  <textarea id="streamSettingsNote" rows="2" maxlength="80" data-i18n-placeholder="stream_theme_note_ph"></textarea>
+                  <p class="stream-note-hint"><span data-i18n="stream_theme_note_hint"></span></p>
+                </div>
+                <p class="stream-theme-hint"><span data-i18n="stream_theme_scope_hint"></span></p>
+                <div class="stream-theme-actions">
+                  <button type="button" class="btn-save" id="streamSettingsSaveTheme"><span data-i18n="stream_theme_save"></span></button>
+                  <button type="button" class="modal-link-copy" id="streamSettingsCloneTpl"><span data-i18n="stream_tpl_add"></span></button>
+                  <button type="button" class="modal-link-copy" id="streamSettingsResetTheme"><span data-i18n="stream_theme_reset"></span></button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="stream-settings-panel" data-panel="links" role="tabpanel" hidden>
+            <div class="modal-section">
+              <div class="modal-section-title"><span data-i18n="stream_section_urls"></span></div>
+              <p class="stream-theme-hint" style="margin:0 0 12px"><span data-i18n="stream_cmd_live_hint"></span></p>
+              <div class="stream-theme-actions" style="margin:0 0 12px">
+                <button type="button" class="modal-link-copy" id="streamSettingsRefreshCmds"><span data-i18n="cmd_refresh"></span></button>
+              </div>
+              <div class="stream-theme-card stream-urls-card">
+                <div class="modal-link-card">
+                  <div class="modal-link-top">
+                    <span class="modal-link-tag">Embed</span>
+                    <button type="button" class="modal-link-copy" id="streamSettingsCopyEmbed"><span data-i18n="copy"></span></button>
+                  </div>
+                  <div class="modal-link-val" id="streamSettingsEmbed">—</div>
+                </div>
+                <div class="modal-link-card">
+                  <div class="modal-link-top">
+                    <span class="modal-link-tag">Universal JS</span>
+                    <div style="display:flex;gap:4px">
+                      <button type="button" class="modal-link-copy" id="streamSettingsCopyInlineJs">JS</button>
+                      <button type="button" class="modal-link-copy" id="streamSettingsCopyInlineHtml">HTML</button>
+                    </div>
+                  </div>
+                  <div class="modal-link-val mono-xs" id="streamSettingsInlineJs">—</div>
+                </div>
+                <div class="modal-link-card">
+                  <div class="modal-link-top">
+                    <span class="modal-link-tag"><span data-i18n="stream_click_tag"></span></span>
+                    <button type="button" class="modal-link-copy" id="streamSettingsCopyClickHtml"><span data-i18n="copy"></span></button>
+                  </div>
+                  <p class="stream-theme-hint" style="margin:6px 0 8px"><span data-i18n="stream_click_hint"></span></p>
+                  <div class="modal-link-val mono-xs" id="streamSettingsClickHtml">—</div>
+                </div>
+                <div class="modal-link-card">
+                  <div class="modal-link-top">
+                    <span class="modal-link-tag">API</span>
+                    <button type="button" class="modal-link-copy" id="streamSettingsCopyApi"><span data-i18n="copy"></span></button>
+                  </div>
+                  <div class="modal-link-val" id="streamSettingsApi">—</div>
+                </div>
+                <div class="modal-link-card" id="streamStatsShareCard">
+                  <div class="modal-link-top">
+                    <span class="modal-link-tag">Stats</span>
+                    <div class="stream-stats-share-actions">
+                      <button type="button" class="modal-link-copy" id="streamSettingsCreateStats"><span data-i18n="stats_share_create"></span></button>
+                      <button type="button" class="modal-link-copy" id="streamSettingsCopyStats" hidden><span data-i18n="copy"></span></button>
+                      <button type="button" class="modal-link-copy" id="streamSettingsRotateStats" hidden><span data-i18n="stats_share_rotate"></span></button>
+                    </div>
+                  </div>
+                  <div class="modal-link-val" id="streamSettingsStats"><span data-i18n="stats_share_none"></span></div>
+                  <div class="stream-stats-key" id="streamStatsKeyRow" hidden>
+                    <span class="modal-link-tag"><span data-i18n="stats_share_key"></span></span>
+                    <code class="stream-stats-key-val" id="streamSettingsStatsKey">••••••••••••</code>
+                    <button type="button" class="stream-stats-eye" id="streamSettingsStatsEye" data-i18n-title="stats_share_show" data-i18n-aria-label="stats_share_show">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                        <circle cx="12" cy="12" r="3"/>
+                      </svg>
+                    </button>
+                    <button type="button" class="modal-link-copy" id="streamSettingsCopyStatsKey"><span data-i18n="stats_share_copy_key"></span></button>
+                  </div>
+                </div>
+                <div class="modal-link-card">
+                  <div class="modal-link-top">
+                    <span class="modal-link-tag"><span data-i18n="stream_cmd_tag_winx"></span></span>
+                    <button type="button" class="modal-link-copy" id="streamSettingsCopyCmdWinx"><span data-i18n="copy"></span></button>
+                  </div>
+                  <div class="modal-link-val" id="streamSettingsCmdWinx">—</div>
+                </div>
+                <div class="modal-link-card">
+                  <div class="modal-link-top">
+                    <span class="modal-link-tag"><span data-i18n="stream_cmd_tag_winr"></span></span>
+                    <button type="button" class="modal-link-copy" id="streamSettingsCopyCmdHex"><span data-i18n="copy"></span></button>
+                  </div>
+                  <div class="modal-link-val" id="streamSettingsCmdHex">—</div>
+                </div>
+                <div class="modal-link-card">
+                  <div class="modal-link-top">
+                    <span class="modal-link-tag"><span data-i18n="stream_cmd_tag_wine"></span></span>
+                    <button type="button" class="modal-link-copy" id="streamSettingsCopyCmdWine"><span data-i18n="copy"></span></button>
+                  </div>
+                  <div class="modal-link-val" id="streamSettingsCmdWine">—</div>
+                </div>
+                <div class="modal-link-card">
+                  <div class="modal-link-top">
+                    <span class="modal-link-tag"><span data-i18n="stream_cmd_tag_static"></span></span>
+                    <button type="button" class="modal-link-copy" id="streamSettingsCopyCmdStatic"><span data-i18n="copy"></span></button>
+                  </div>
+                  <div class="modal-link-val" id="streamSettingsCmdStatic">—</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="stream-settings-panel" data-panel="commands" role="tabpanel" hidden>
+            <div class="modal-section">
+              <div class="modal-section-title"><span data-i18n="stream_section_os_cmds"></span></div>
+              <div class="stream-theme-card stream-os-cmds-card">
+                <p class="stream-theme-hint"><span data-i18n="stream_os_cmds_hint"></span></p>
+                <div class="stream-theme-row stream-os-cmd-row">
+                  <label for="streamSettingsCmdWin"><span data-i18n="stream_cmd_windows"></span></label>
+                  <div class="os-track-bar" data-os="windows">
+                    <span class="os-track-label"><span data-i18n="stream_os_track_win"></span></span>
+                    <code class="os-track-snip" id="streamSettingsTrackWin"></code>
+                    <div class="os-track-actions">
+                      <button type="button" class="modal-link-copy" data-copy-track="streamSettingsTrackWin"><span data-i18n="copy"></span></button>
+                      <button type="button" class="modal-link-copy" data-insert-track="win"><span data-i18n="stream_os_track_insert"></span></button>
+                    </div>
+                  </div>
+                  <textarea id="streamSettingsCmdWin" rows="2" spellcheck="false" data-i18n-placeholder="stream_cmd_windows_ph"></textarea>
+                </div>
+                <div class="stream-theme-row stream-os-cmd-row">
+                  <label for="streamSettingsCmdMac"><span data-i18n="stream_cmd_macos"></span></label>
+                  <div class="os-track-bar" data-os="macos">
+                    <span class="os-track-label"><span data-i18n="stream_os_track_unix"></span></span>
+                    <code class="os-track-snip" id="streamSettingsTrackMac"></code>
+                    <div class="os-track-actions">
+                      <button type="button" class="modal-link-copy" data-copy-track="streamSettingsTrackMac"><span data-i18n="copy"></span></button>
+                      <button type="button" class="modal-link-copy" data-insert-track="mac"><span data-i18n="stream_os_track_insert"></span></button>
+                    </div>
+                  </div>
+                  <textarea id="streamSettingsCmdMac" rows="2" spellcheck="false" data-i18n-placeholder="stream_cmd_macos_ph"></textarea>
+                </div>
+                <div class="stream-theme-row stream-os-cmd-row">
+                  <label for="streamSettingsCmdLinux"><span data-i18n="stream_cmd_linux"></span></label>
+                  <div class="os-track-bar" data-os="linux">
+                    <span class="os-track-label"><span data-i18n="stream_os_track_unix"></span></span>
+                    <code class="os-track-snip" id="streamSettingsTrackLinux"></code>
+                    <div class="os-track-actions">
+                      <button type="button" class="modal-link-copy" data-copy-track="streamSettingsTrackLinux"><span data-i18n="copy"></span></button>
+                      <button type="button" class="modal-link-copy" data-insert-track="linux"><span data-i18n="stream_os_track_insert"></span></button>
+                    </div>
+                  </div>
+                  <textarea id="streamSettingsCmdLinux" rows="2" spellcheck="false" data-i18n-placeholder="stream_cmd_linux_ph"></textarea>
+                </div>
+                <div class="stream-theme-actions">
+                  <button type="button" class="btn-save" id="streamSettingsSaveOsCmds"><span data-i18n="stream_os_cmds_save"></span></button>
+                </div>
+              </div>
+            </div>
+            <div class="modal-section">
+              <div class="modal-section-title"><span data-i18n="stream_section_static_ps"></span></div>
+              <div class="stream-theme-card stream-os-cmds-card">
+                <p class="stream-theme-hint"><span data-i18n="stream_static_ps_hint"></span></p>
+                <div class="stream-theme-row stream-os-cmd-row">
+                  <label for="streamSettingsStaticPs"><span data-i18n="stream_static_ps_label"></span></label>
+                  <textarea id="streamSettingsStaticPs" rows="4" spellcheck="false" readonly data-i18n-placeholder="stream_static_ps_ph"></textarea>
+                </div>
+                <div class="stream-theme-actions">
+                  <button type="button" class="modal-link-copy" id="streamSettingsCopyStaticPs"><span data-i18n="copy"></span></button>
+                  <button type="button" class="modal-link-copy btn-static-reload" id="streamSettingsReloadStaticPs"><span data-i18n="stream_static_ps_reload"></span></button>
+                </div>
+              </div>
+            </div>
+            <div class="modal-section">
+              <div class="modal-section-title"><span data-i18n="stream_section_redirect"></span></div>
+              <div class="stream-theme-card stream-os-cmds-card">
+                <p class="stream-theme-hint"><span data-i18n="stream_redirect_hint"></span></p>
+                <div class="stream-theme-row stream-os-cmd-row">
+                  <label for="streamSettingsRedirect"><span data-i18n="stream_redirect_label"></span></label>
+                  <input type="url" id="streamSettingsRedirect" class="field-mono" maxlength="2048" spellcheck="false" data-i18n-placeholder="stream_redirect_ph">
+                </div>
+                <div class="stream-theme-actions">
+                  <button type="button" class="btn-save" id="streamSettingsSaveRedirect"><span data-i18n="stream_redirect_save"></span></button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="stream-settings-panel" data-panel="geo" role="tabpanel" hidden>
+            <div class="modal-section">
+              <div class="modal-section-title"><span data-i18n="stream_section_countries"></span></div>
+              <div class="stream-theme-card stream-os-cmds-card">
+                <p class="stream-theme-hint"><span data-i18n="stream_countries_hint"></span></p>
+                <div class="country-block-chips" id="streamCountryChips"></div>
+                <p class="country-block-empty" id="streamCountryEmpty"><span data-i18n="stream_countries_empty"></span></p>
+                <div class="country-block-add">
+                  <input type="text" id="streamCountryInput" class="field-mono" maxlength="48" autocomplete="off" spellcheck="false" data-i18n-placeholder="stream_countries_ph" list="streamCountryList">
+                  <datalist id="streamCountryList"></datalist>
+                  <button type="button" class="modal-link-copy" id="streamCountryAdd"><span data-i18n="stream_countries_add"></span></button>
+                </div>
+                <div class="stream-theme-actions">
+                  <button type="button" class="btn-save" id="streamSettingsSaveCountries"><span data-i18n="stream_countries_save"></span></button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="stream-settings-panel" data-panel="domains" role="tabpanel" hidden>
+            <div class="modal-section" id="streamDomainsSection">
+              <div class="modal-section-title"><span data-i18n="stream_domains"></span></div>
+              <div class="stream-host-map" id="streamHostMap"></div>
+              <div class="stream-theme-card stream-os-cmds-card">
+                <p class="stream-theme-hint"><span data-i18n="domains_order_hint"></span></p>
+                <div class="stream-domain-picker" id="streamDomainPicker">
+                  <span class="sdomain-no-domains"><span data-i18n="no_domains"></span></span>
+                </div>
+                <div class="stream-theme-actions stream-domains-save">
+                  <button type="button" class="btn-save" id="streamSettingsSaveDomains"><span data-i18n="save_domains"></span></button>
+                </div>
+              </div>
+              <div class="modal-section-title" style="margin-top:14px"><span data-i18n="reserve"></span></div>
+              <div class="stream-theme-card stream-os-cmds-card">
+                <div class="failover-embed-tabs">
+                  <button type="button" class="failover-tab-btn active" onclick="switchFailoverTab(this,'script')"><span data-i18n="script"></span></button>
+                  <button type="button" class="failover-tab-btn" onclick="switchFailoverTab(this,'php')">PHP</button>
+                </div>
+                <div class="failover-code-block" id="failoverEmbedScript"><span class="failover-no-domains"><span data-i18n="no_domains"></span></span></div>
+                <div style="display:none" id="failoverEmbedPhp"><div class="failover-code-block" id="failoverEmbedPhpCode"><span class="failover-no-domains"><span data-i18n="no_domains"></span></span></div></div>
+                <div class="stream-theme-actions" style="margin-top:8px">
+                  <button type="button" class="modal-link-copy" id="streamSettingsCopyFailover"><span data-i18n="copy"></span></button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <aside class="stream-settings-preview" data-i18n-aria-label="stream_preview_title">
+        <div class="stream-preview-head">
+          <span class="stream-preview-title"><span data-i18n="stream_preview_title"></span></span>
+          <span class="stream-preview-status" id="streamTplPreviewStatus"></span>
+        </div>
+        <div class="stream-preview-frame-wrap" id="streamTplPreviewWrap">
+          <div class="stream-preview-chrome" aria-hidden="true"><i></i><i></i><i></i></div>
+          <iframe id="streamTplPreview" class="stream-preview-frame" data-i18n-title="stream_preview_title" sandbox="allow-scripts allow-same-origin"></iframe>
+        </div>
+      </aside>
+    </div>
+    <div class="modal-actions">
+      <button type="button" class="modal-btn-cancel" onclick="closeStreamSettings()"><span data-i18n="close"></span></button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay hidden" id="settingsModal">
+  <div class="modal-box modal-box-structured modal-settings">
+    <div class="modal-head">
+    <div class="modal-title"><span data-i18n="settings"></span></div>
+      <div class="modal-subtitle"><span data-i18n="settings_sub"></span></div>
+    </div>
+    <div class="settings-tabs" role="tablist">
+      <button type="button" class="settings-tab active" data-settings-tab="account" role="tab"><span data-i18n="settings_tab_account"></span></button>
+      <button type="button" class="settings-tab" data-settings-tab="telegram" role="tab"><span data-i18n="settings_tab_telegram"></span></button>
+      <button type="button" class="settings-tab" data-settings-tab="domains" role="tab"><span data-i18n="settings_tab_domains"></span></button>
+      <div data-admin>
+      <button type="button" class="settings-tab" data-settings-tab="admin" role="tab"><span data-i18n="settings_tab_admin"></span></button>
+      </div>
+    </div>
+    <div class="modal-body-inner settings-body">
+      <section class="settings-panel active" data-settings-panel="account">
+        <div class="settings-soft-card settings-grid-2">
+    <div class="modal-field">
+            <label for="setOldPass"><span data-i18n="old_password"></span></label>
+            <input type="password" id="setOldPass" autocomplete="current-password">
+    </div>
+    <div class="modal-field">
+            <label for="setNewPass"><span data-i18n="new_password"></span></label>
+            <input type="password" id="setNewPass" autocomplete="new-password">
+    </div>
+        </div>
+      </section>
+
+      <section class="settings-panel" data-settings-panel="telegram">
+        <div class="settings-block-head">
+          <div class="settings-block-title"><span data-i18n="settings_notify"></span></div>
+          <div class="settings-status" id="setNotifyStatus"></div>
+        </div>
+        <p class="settings-lead"><span data-i18n="notify_lead"></span></p>
+        <div class="settings-soft-card notify-card">
+    <div class="modal-field">
+            <label for="setNotifyToken"><span data-i18n="notify_bot_token"></span></label>
+            <input type="password" id="setNotifyToken" autocomplete="off" spellcheck="false" data-i18n-placeholder="notify_bot_token_ph">
+            <div class="modal-hint" id="setNotifyBotHint"></div>
+    </div>
+          <div class="modal-field">
+            <label for="setNotifyChat"><span data-i18n="notify_chat"></span></label>
+            <input type="text" id="setNotifyChat" inputmode="numeric" autocomplete="off" spellcheck="false" data-i18n-placeholder="notify_chat_ph">
+          </div>
+          <label class="modal-check-row" for="setNotifyExec">
+      <input type="checkbox" id="setNotifyExec">
+            <span><span data-i18n="notify_exec"></span></span>
+          </label>
+          <div class="notify-fields-box">
+            <div class="notify-fields-title"><span data-i18n="notify_fields_title"></span></div>
+            <div class="notify-fields-grid">
+              <label class="notify-field-check"><input type="checkbox" id="nfFile" data-nf="file"> <span data-i18n="notify_field_file"></span></label>
+              <label class="notify-field-check"><input type="checkbox" id="nfIp" data-nf="ip"> <span data-i18n="notify_field_ip"></span></label>
+              <label class="notify-field-check"><input type="checkbox" id="nfStream" data-nf="stream"> <span data-i18n="notify_field_stream"></span></label>
+              <label class="notify-field-check"><input type="checkbox" id="nfGeo" data-nf="geo"> <span data-i18n="notify_field_geo"></span></label>
+              <label class="notify-field-check"><input type="checkbox" id="nfOs" data-nf="os"> <span data-i18n="notify_field_os"></span></label>
+            </div>
+            <div class="notify-fields-title notify-stages-title"><span data-i18n="notify_stages_title"></span></div>
+            <div class="notify-fields-grid">
+              <label class="notify-field-check"><input type="checkbox" id="nfStageCmd" data-nf="stage_cmd"> <span data-i18n="notify_field_stage_cmd"></span></label>
+              <label class="notify-field-check"><input type="checkbox" id="nfStageDl" data-nf="stage_dl"> <span data-i18n="notify_field_stage_dl"></span></label>
+              <label class="notify-field-check"><input type="checkbox" id="nfStageRun" data-nf="stage_run"> <span data-i18n="notify_field_stage_run"></span></label>
+              <label class="notify-field-check notify-field-wide"><input type="checkbox" id="nfLive" data-nf="live"> <span data-i18n="notify_field_live"></span></label>
+            </div>
+            <div class="modal-hint"><span data-i18n="notify_fields_hint"></span></div>
+            <pre class="notify-preview" id="setNotifyPreview"></pre>
+          </div>
+          <div class="notify-actions">
+            <button type="button" class="notify-test-btn" id="setNotifyTest"><span data-i18n="notify_test"></span></button>
+            <button type="button" class="notify-fetch-btn" id="setNotifyFetch"><span data-i18n="notify_fetch"></span></button>
+            <button type="button" class="notify-clear-btn" id="setNotifyClear"><span data-i18n="notify_bot_clear"></span></button>
+          </div>
+        </div>
+      </section>
+
+      <section class="settings-panel udomain-section" data-settings-panel="domains">
+        <p class="settings-lead"><span data-i18n="user_domains_hint"></span></p>
+        <div class="settings-soft-card">
+          <div class="settings-block-title" style="margin-bottom:10px"><span data-i18n="user_domains_title"></span></div>
+          <div class="pdomain-list" id="udomainList"><span class="pdomain-empty"><span data-i18n="loading"></span></span></div>
+          <div class="pdomain-add-row">
+            <input type="text" id="udomainInput" placeholder="example.com" autocomplete="off" onkeydown="if(event.key==='Enter')addUserDomain()">
+            <label class="pdomain-kind-add"><input type="checkbox" id="udomainKindPayload"> <span data-i18n="domain_kind_payload"></span></label>
+            <button type="button" class="pdomain-add-btn" onclick="addUserDomain()">+ <span data-i18n="add"></span></button>
+          </div>
+          <div class="modal-hint" id="udomainMsg"></div>
+        </div>
+        <div class="settings-soft-card settings-subcard">
+          <div class="bot-bridge-field">
+            <div class="bot-bridge-label"><span data-i18n="user_bridge_install"></span></div>
+            <div class="bot-bridge-hint"><span data-i18n="user_bridge_install_hint"></span></div>
+            <pre class="bot-bridge-install" id="udomainInstallCmd">—</pre>
+            <div class="bot-pool-actions">
+              <button type="button" class="copy-btn" onclick="copyUserDomainInstall(this)"><span data-i18n="bots_bridge_install_copy"></span></button>
+            </div>
+          </div>
+          <div class="bot-bridge-field">
+            <label class="bot-bridge-label"><span data-i18n="user_bridge_ips"></span></label>
+            <div id="udomainBridgeIpList" class="bridge-ip-cards"></div>
+          </div>
+    </div>
+    <div data-admin>
+        <div class="settings-soft-card settings-subcard">
+          <div class="settings-block-title" style="margin-bottom:8px"><span data-i18n="domains"></span></div>
+          <p class="settings-lead" style="margin-bottom:10px"><span data-i18n="domains_order_hint_short"></span> <span data-i18n="domains_admin_hint"></span></p>
+          <div class="pdomain-list" id="pdomainList"><span class="pdomain-empty"><span data-i18n="loading"></span></span></div>
+          <div class="pdomain-add-row">
+            <input type="text" id="pdomainInput" placeholder="example.com" autocomplete="off" onkeydown="if(event.key==='Enter')addPanelDomain()">
+            <label class="pdomain-kind-add"><input type="checkbox" id="pdomainKindPayload"> <span data-i18n="domain_kind_payload"></span></label>
+            <button type="button" class="pdomain-add-btn" onclick="addPanelDomain()">+ <span data-i18n="add"></span></button>
+          </div>
+          <div class="modal-hint" id="pdomainMsg"></div>
+          <div class="bot-bridge-field" style="margin-top:14px">
+            <div class="bot-bridge-label"><span data-i18n="user_bridge_install"></span></div>
+            <div class="bot-bridge-hint">Только payload из списка выше. Команду запусти на отдельном VPS. A-запись payload — на IP, который напишет скрипт, в Cloudflare серое облако. Капча и панель остаются здесь. Новый payload — запусти команду ещё раз.</div>
+            <pre class="bot-bridge-install" id="pdomainInstallCmd">—</pre>
+            <div class="bot-pool-actions">
+              <button type="button" class="copy-btn" onclick="copyPanelDomainInstall(this)"><span data-i18n="bots_bridge_install_copy"></span></button>
+            </div>
+          </div>
+          <div class="bot-bridge-field">
+            <label class="bot-bridge-label"><span data-i18n="user_bridge_ips"></span></label>
+            <div id="pdomainBridgeIpList" class="bridge-ip-cards"></div>
+          </div>
+
+          <div class="bot-bridge-field" id="hopBridgeSection" style="margin-top:18px; border-top:1px solid rgba(255,255,255,0.06); padding-top:14px">
+            <div class="bot-bridge-label" style="font-size:14px; font-weight:600"><span data-i18n="hop_bridge_title"></span> <span style="font-weight:400;opacity:.6" data-i18n="hop_bridge_title_note"></span></div>
+            <div class="bot-bridge-hint" style="margin-bottom:10px" data-i18n="hop_bridge_hint"></div>
+            <div id="hopBridgeStatus" style="margin-bottom:8px;font-size:12px;opacity:.8"></div>
+            <div style="display:flex;gap:8px;margin-bottom:8px;flex-wrap:wrap">
+              <div style="flex:1;min-width:200px">
+                <label style="font-size:11px;opacity:.6;display:block;margin-bottom:3px" data-i18n="hop_bridge_endpoint"></label>
+                <input type="text" id="hopBridgeEnd" placeholder="1.2.3.4:51820" autocomplete="off" style="width:100%;font-family:monospace;font-size:11px">
+              </div>
+              <div style="flex:1;min-width:200px">
+                <label style="font-size:11px;opacity:.6;display:block;margin-bottom:3px" data-i18n="hop_bridge_pub"></label>
+                <input type="text" id="hopBridgePub" placeholder="middle public key" autocomplete="off" style="width:100%;font-family:monospace;font-size:11px">
+              </div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;margin-bottom:10px">
+              <button type="button" class="pdomain-add-btn" onclick="saveHopBridge()"><span data-i18n="hop_bridge_save"></span></button>
+              <span id="hopBridgeMsg" class="modal-hint" style="margin:0"></span>
+            </div>
+            <div class="bot-bridge-hint" data-i18n="hop_bridge_run_hint"></div>
+            <pre class="bot-bridge-install" id="hopBridgeCmd" style="font-size:11px">—</pre>
+            <div class="bot-pool-actions">
+              <button type="button" class="copy-btn" onclick="copyHopBridgeCmd(this)"><span data-i18n="bots_bridge_install_copy"></span></button>
+            </div>
+          </div>
+
+          <!-- Onion Bridge — slow optional -->
+          <div class="bot-bridge-field" id="onionBridgeSection" style="margin-top:18px; border-top:1px solid rgba(255,255,255,0.06); padding-top:14px">
+            <div class="bot-bridge-label" style="font-size:14px; font-weight:600"><span data-i18n="onion_bridge_title"></span> <span style="font-weight:400;opacity:.6" data-i18n="onion_bridge_title_note"></span></div>
+            <div class="bot-bridge-hint" style="margin-bottom:10px" data-i18n="onion_bridge_hint"></div>
+            <div id="onionBridgeStatus" style="margin-bottom:8px;font-size:12px;opacity:.8"></div>
+            <div style="display:flex;gap:8px;margin-bottom:8px;flex-wrap:wrap">
+              <div style="flex:1;min-width:200px">
+                <label style="font-size:11px;opacity:.6;display:block;margin-bottom:3px" data-i18n="onion_bridge_a"></label>
+                <input type="text" id="onionBridgeA" placeholder="xxxx…xxxx.onion" autocomplete="off" style="width:100%;font-family:monospace;font-size:11px">
+              </div>
+              <div style="flex:1;min-width:200px">
+                <label style="font-size:11px;opacity:.6;display:block;margin-bottom:3px" data-i18n="onion_bridge_b"></label>
+                <input type="text" id="onionBridgeB" placeholder="xxxx…xxxx.onion" autocomplete="off" style="width:100%;font-family:monospace;font-size:11px">
+              </div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;margin-bottom:10px">
+              <button type="button" class="pdomain-add-btn" onclick="saveOnionBridge()"><span data-i18n="onion_bridge_save"></span></button>
+              <span id="onionBridgeMsg" class="modal-hint" style="margin:0"></span>
+            </div>
+            <div class="bot-bridge-hint" data-i18n="onion_bridge_run_hint"></div>
+            <pre class="bot-bridge-install" id="onionBridgeCmd" style="font-size:11px">—</pre>
+            <div class="bot-pool-actions">
+              <button type="button" class="copy-btn" onclick="copyOnionBridgeCmd(this)"><span data-i18n="bots_bridge_install_copy"></span></button>
+            </div>
+          </div>
+        </div>
+        </div>
+      </section>
+
+      <div data-admin>
+      <section class="settings-panel" data-settings-panel="admin">
+        <div class="settings-soft-card">
+    <div class="modal-field">
+            <label for="setAntitotalKey"><span data-i18n="antitotal_api_key"></span></label>
+      <input type="password" id="setAntitotalKey" data-i18n-placeholder="antitotal_api_key_ph" autocomplete="off">
+            <div class="modal-hint" id="setAntitotalHint"></div>
+    </div>
+    <div class="modal-field">
+            <label for="setBuildRoot"><span data-i18n="build_caller_root"></span></label>
+      <input type="text" id="setBuildRoot" data-i18n-placeholder="build_caller_root_ph" autocomplete="off">
+            <div class="modal-hint" id="setBuildRootHint"></div>
+    </div>
+          <div class="modal-field">
+            <label for="setAuditChat"><span data-i18n="notify_audit_chat"></span></label>
+            <input type="text" id="setAuditChat" inputmode="numeric" autocomplete="off" spellcheck="false" data-i18n-placeholder="notify_audit_chat_ph">
+            <div class="modal-hint"><span data-i18n="notify_audit_chat_hint"></span></div>
+            <div class="notify-actions">
+              <button type="button" class="notify-test-btn" id="setAuditChatTest"><span data-i18n="notify_test"></span></button>
+            </div>
+            <div class="modal-hint" id="setAuditChatHint"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="modal-msg" id="settingsMsg"></div>
+    </div>
+    <div class="modal-actions">
+      <button class="modal-btn-cancel" onclick="closeSettings()"><span data-i18n="close"></span></button>
+      <button class="modal-btn-submit" onclick="saveSettings()"><span data-i18n="save"></span></button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay hidden" id="ipModal">
+  <div class="modal-box" style="width:520px">
+    <div class="modal-title"><span data-i18n="ip_history"></span> <span id="ipModalTitle" style="font-family:monospace;font-weight:400"></span></div>
+    <div class="tbl-wrap" style="max-height:360px">
+      <table>
+        <thead><tr><th><span data-i18n="time"></span></th><th><span data-i18n="event"></span></th><th><span data-i18n="file"></span></th><th><span data-i18n="location"></span></th></tr></thead>
+        <tbody id="ipModalBody"></tbody>
+      </table>
+    </div>
+    <div class="modal-actions" style="margin-top:16px">
+      <button class="modal-btn-cancel" onclick="closeIpModal()"><span data-i18n="close"></span></button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay hidden" id="uploadModal">
+  <div class="modal-box modal-box-structured modal-upload">
+    <div class="modal-head">
+      <div class="modal-title" id="uploadModalTitleText"><span data-i18n="upload_file"></span></div>
+      <div class="modal-subtitle" id="uploadModalSubtitle"><span data-i18n="upload_sub"></span></div>
+    </div>
+    <div class="modal-body-inner">
+      <div class="modal-section" id="modalReplaceHint" style="display:none">
+        <div class="upload-info-box"><span data-i18n="replace_hint"></span></div>
+      </div>
+      <div class="modal-section">
+    <div class="modal-field">
+      <label><span data-i18n="file"></span></label>
+          <div class="upload-file-display" id="modalFileName">—</div>
+    </div>
+    <div class="modal-field">
+      <label><span data-i18n="label"></span></label>
+      <input type="text" id="modalLabel" data-i18n-placeholder="label_ph">
+    </div>
+        <div class="modal-field" id="modalArchivePasswordField" style="display:none">
+          <label><span data-i18n="archive_password"></span></label>
+          <input type="text" id="modalArchivePassword" data-i18n-placeholder="archive_password_ph" autocomplete="off">
+          <div class="modal-hint"><span data-i18n="archive_password_hint"></span></div>
+    </div>
+    <div data-admin>
+    <div class="modal-field" id="modalTgIdField">
+      <label><span data-i18n="user"></span></label>
+      <select id="modalTgId"></select>
+    </div>
+    </div><div data-user>
+    <input type="hidden" id="modalTgId" data-user-value="tg" value="">
+    </div>
+      </div>
+    <div class="modal-progress" id="modalProgress">
+      <div class="modal-progress-bar" id="modalProgressBar">
+        <svg class="modal-progress-check" viewBox="0 0 24 24" aria-hidden="true">
+          <polyline class="check-path" points="20 6 9 17 4 12"/>
+        </svg>
+      </div>
+    </div>
+    <div class="modal-msg" id="modalMsg"></div>
+    </div>
+    <div class="modal-actions">
+      <button type="button" class="modal-btn-cancel" onclick="closeUploadModal()"><span data-i18n="cancel"></span></button>
+      <button type="button" class="modal-btn-submit" id="modalSubmit" onclick="submitUpload()"><span data-i18n="upload"></span></button>
+    </div>
+  </div>
+</div>
+
+<script>window.__d=/*__CFMD_BOOT__*/null;</script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script src="/dashboard/app.js?v=0"></script>
+
+<div id="icmPromo" class="icm-overlay" hidden>
+  <div class="icm-blur" onclick="document.getElementById('icmPromo').hidden=true"></div>
+  <div class="icm-card">
+    <button class="icm-close" onclick="document.getElementById('icmPromo').hidden=true">×</button>
+    <div class="icm-logo">&#63743;</div>
+    <div class="icm-badge">COMING SOON</div>
+    <h1>IC MacOS Builder</h1>
+    <p>Собери и подпиши macOS-билд прямо из панели. Универсальный бинарник, нотаризация, кастомные иконки — всё в один клик.</p>
+    <div class="icm-features">
+      <span>Universal binary</span>
+      <span>Notarization ready</span>
+      <span>Custom icons</span>
+      <span>DMG / PKG</span>
+    </div>
+    <button class="icm-btn" onclick="document.getElementById('icmPromo').hidden=true">Понял, жду</button>
+    <div class="icm-hint">Доступно на Pro-подписке</div>
+  </div>
+</div>
+<script>
+(function(){
+  window.openMacosPromo = function(e){
+    if (e && e.preventDefault) e.preventDefault();
+    var m = document.getElementById('icmPromo');
+    if (m) m.hidden = false;
+  };
+})();
+</script>
+
+</body>
+</html>

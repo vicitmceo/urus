@@ -1,0 +1,54 @@
+# Секреты и локальная конфигурация
+config.local.php
+.env
+*.env
+
+# База и данные пользователей
+users_data.db
+users_data.db-*
+*.db-journal
+*.db-wal
+*.db-shm
+backups/
+
+# Загруженные файлы
+storage/*/
+!storage/**/.htaccess
+
+# Логи
+*.log
+log.txt
+logs.txt
+log_agents.txt
+
+# Bot / runtime
+used_ids.json
+bot_config.py
+
+# Большие/локальные артефакты
+botlists/merged.txt
+botlists/updated_at.txt
+botlists/_*.tmp
+*.rar
+*.zip
+
+storage/.build_global.lock
+storage/notify_bots.lock
+storage/notify_bot_offsets.json
+*.obj
+.wix/
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Panel UI toolchain
+ui/node_modules/
+
+# Local scratch
+tools/dev/
+*.pyc
+.venv/
+venv/

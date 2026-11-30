@@ -1,0 +1,3 @@
+# Sensitive files blocked by parent .htaccess rewrite rule.
+# Only install*.sh and fix*.sh are whitelisted there.
+Options -Indexes

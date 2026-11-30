@@ -1,0 +1,154 @@
+LOCAL REPLACE — middle + edges (no curl from panel domain)
+==========================================================
+
+Админка через Tor (на PANEL, не на крае):
+  scp install-onion-dash.sh + app/src/panel.php http.php dash.php
+  sudo bash /root/install-onion-dash.sh
+  URL: cat /etc/cfmd-onion/dash-url.txt
+  Только Tor Browser → http://….onion/dashboard
+  /api /p /bot с этого onion = 404
+
+Панель (Main) НЕ переставляешь. Меняешь только middle и/или края.
+Скрипты копируешь файлами (scp/sftp), запускаешь sudo bash ./имя.sh
+
+Если Windows scp дал ошибку  set: pipefail  — это CRLF. На VPS:
+  sed -i 's/\r$//' /root/install-*.sh
+потом снова sudo bash.
+
+Порядок
+-------
+1) новый MIDDLE  — install-onion-middle.sh  потом  install-wg-middle.sh
+2) MAIN (панель) — install-wg-main.sh  с 3 ключами с middle
+3) SCRIPT EDGE   — install-onion-edge.sh --role script
+4) FILE EDGE     — install-onion-edge.sh --role file
+5) фиксы на краях — fix-onion-edge-cache.sh / fix-onion-file-edge.sh
+6) IP жертвы через заголовки — fix-client-ip-edge.sh на КАЖДОМ крае,
+   fix-client-ip-middle.sh на middle (иначе execute = 10.88.0.1)
+7) DNS / Cloudflare на НОВЫЕ IP краёв (домены те же)
+
+Что куда заливать
+-----------------
+MIDDLE (новый VPS, другой хостер чем края):
+  install-onion-middle.sh
+  install-wg-middle.sh
+
+MAIN (текущая панель, тот же ящик):
+  install-wg-main.sh
+
+SCRIPT EDGE (публичный HTTPS / CF):
+  install-onion-edge.sh
+  fix-onion-edge-cache.sh
+  (опц.) fix-onion-edge-warm.sh
+  (опц.) cfmd-onion-fwd.py  — уже внутри install-onion-edge.sh
+
+FILE EDGE (payload, без WAF):
+  install-onion-edge.sh
+  fix-onion-file-edge.sh
+
+C2 PROXY (боты, НЕ смешивать с script/file):
+  install-bot-bridge.sh
+  --upstream / --origin / --path  (это НЕ onion middle)
+
+Ключи — что с чем
+-----------------
+С MIDDLE после шага 1 сохрани себе (cat /etc/cfmd-onion/install-next.txt
+и cat /etc/cfmd-onion/wg-main.sh):
+
+  EDGE_ONION_A     →  в края  --onion-a
+  EDGE_ONION_B     →  в края  --onion-b
+  REV.onion        →  НЕ нужно (legacy SSH, WG вместо него)
+
+  endpoint         →  MAIN  --endpoint   НОВЫЙ_IP_MIDDLE:51820
+  middle-pub       →  MAIN  --middle-pub   (pubkey middle)
+  main-key         →  MAIN  --main-key     (PRIVKEY main, только на панель)
+
+На краях НЕТ IP middle и НЕТ WG ключей. Только два .onion.
+
+На middle НЕТ IP краёв. Только Tor HS + WG listen.
+
+Что НЕ копировать со старых машин
+---------------------------------
+Новый middle = новые A/B onion (старые края умрут, пока не пропишешь новые onion).
+Если хочешь СТАРЫЕ onion на новом middle — копируй целиком:
+  /var/lib/tor/cfmd-edge-a
+  /var/lib/tor/cfmd-edge-b
+  chown -R debian-tor:debian-tor  и  chmod 700 эти папки
+  потом install-onion-middle.sh (он не перетрёт существующие HS dir)
+
+WG ключи со старого middle на новый — можно скопировать
+  /etc/wireguard/middle.key  middle.pub  main.key  main.pub
+тогда MAIN не надо переустанавливать ключи, только --endpoint на новый IP.
+Иначе крути новые ключи (скрипт сам сгенерит) и заново install-wg-main.sh.
+
+Команды (локальные файлы)
+-------------------------
+# --- MIDDLE ---
+scp install-onion-middle.sh install-wg-middle.sh root@NEW_MIDDLE:/root/
+ssh root@NEW_MIDDLE
+sudo bash /root/install-onion-middle.sh
+sudo bash /root/install-wg-middle.sh --show   # нет такого флага; просто:
+sudo bash /root/install-wg-middle.sh
+cat /etc/cfmd-onion/install-next.txt
+cat /etc/cfmd-onion/wg-main.sh
+# скопируй A, B, endpoint, middle-pub, main-key себе в блокнот
+
+# --- MAIN (панель) ---
+scp install-wg-main.sh root@PANEL:/root/
+ssh root@PANEL
+sudo bash /root/install-wg-main.sh \
+  --endpoint NEW_MIDDLE_IP:51820 \
+  --middle-pub MIDDLE_PUB \
+  --main-key MAIN_PRIV
+wg show
+ping -c2 10.88.0.1
+systemctl is-enabled wg-quick@wg-cfmd
+# старый cfmd-onion-rev должен быть dead
+
+# --- SCRIPT EDGE ---
+# DNS A домена капчи → IP этого VPS, CF orange, SSL Full
+scp install-onion-edge.sh fix-onion-edge-cache.sh root@SCRIPT:/root/
+ssh root@SCRIPT
+sudo bash /root/install-onion-edge.sh \
+  --role script \
+  --domain SCRIPT.TLD \
+  --onion-a A.onion \
+  --onion-b B.onion
+sudo bash /root/fix-onion-edge-cache.sh
+curl -sI -H 'Host: SCRIPT.TLD' http://127.0.0.1/STREAM/api | head
+
+# --- FILE EDGE ---
+# DNS A payload-домена → этот VPS, серое облако / raw TLS
+scp install-onion-edge.sh fix-onion-file-edge.sh root@FILE:/root/
+ssh root@FILE
+sudo bash /root/install-onion-edge.sh \
+  --role file \
+  --domain FILE.TLD \
+  --onion-a A.onion \
+  --onion-b B.onion \
+  --email you@mail
+sudo bash /root/fix-onion-file-edge.sh
+curl -sI -H 'Host: FILE.TLD' http://127.0.0.1/cfmd-edge-health
+
+Проверки что «всё okay»
+-----------------------
+MAIN:    ping 10.88.0.1   и   wg show  (handshake секунды, не минуты)
+MIDDLE:  ss -ulnp | grep 51820
+         curl -s http://10.88.0.2/   (через WG до панели)
+         journalctl -u tor -n 20     bootstrap 100%
+EDGE:    /etc/cfmd-onion/edge-a.onion  == A с middle
+         grep -R 185. /etc/cfmd-onion /etc/nginx || true   # не должно быть IP middle
+         curl --socks5-hostname 127.0.0.1:9050 http://A.onion/cfmd-middle-health
+         →  middle
+
+Firewall
+--------
+MIDDLE: UDP 51820 открыт. 80/443 на middle ЗАКРЫТЫ снаружи.
+MAIN:   исходящий UDP на middle:51820 (обычно и так).
+EDGE:   80/443 открыты. Tor только исходящий.
+
+Панель / DNS
+------------
+В панели домены script/file те же — меняется только origin IP в Cloudflare/DNS.
+TRACK / plugin host = script.tld
+payload / irm = file.tld
+Не трогай on-chain PublicLabel blob.

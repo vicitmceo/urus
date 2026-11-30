@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ru" style="background:#08090a;color-scheme:dark">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Subscription expired</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:#08090a;min-height:100vh;font-family:Inter,system-ui,-apple-system,sans-serif;color:#e8e8e8;color-scheme:dark}
+.bg{position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(ellipse 60% 40% at 50% 0%,rgba(224,80,80,.05) 0%,transparent 70%),
+    radial-gradient(ellipse 50% 50% at 80% 100%,rgba(240,200,120,.03) 0%,transparent 60%);
+}
+.wrap{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;padding:32px 24px;text-align:center}
+.card{
+  width:min(380px,90vw);padding:40px 32px 32px;
+  background:rgba(255,255,255,.025);
+  border:1px solid rgba(255,255,255,.06);
+  border-radius:24px;
+  backdrop-filter:blur(40px) saturate(1.2);
+  -webkit-backdrop-filter:blur(40px) saturate(1.2);
+  box-shadow:0 24px 80px -16px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.04);
+  animation:card-in .6s cubic-bezier(.22,1,.36,1) both;
+}
+@keyframes card-in{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+.clock-wrap{margin:0 auto 24px;width:80px;height:80px;position:relative}
+.clock-face{
+  width:100%;height:100%;border-radius:50%;position:relative;
+  background:rgba(0,0,0,.3);
+  border:2px solid rgba(240,200,120,.12);
+  box-shadow:0 0 40px rgba(224,80,80,.06),inset 0 0 20px rgba(0,0,0,.3);
+}
+.clock-face::before{
+  content:'';position:absolute;inset:6px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.04);
+}
+.clock-dot{position:absolute;width:3px;height:3px;border-radius:50%;background:rgba(240,200,120,.25);top:9px;left:50%;transform:translateX(-50%)}
+.clock-hand{position:absolute;bottom:50%;left:50%;transform-origin:bottom center;border-radius:2px}
+.clock-h{width:2.5px;height:22px;background:rgba(240,200,120,.7);margin-left:-1.25px}
+.clock-m{width:2px;height:28px;background:rgba(255,255,255,.45);margin-left:-1px}
+.clock-s{width:1px;height:30px;background:rgba(224,80,80,.6);margin-left:-.5px}
+.clock-center{position:absolute;top:50%;left:50%;width:5px;height:5px;border-radius:50%;transform:translate(-50%,-50%);
+  background:rgba(240,200,120,.5);box-shadow:0 0 6px rgba(240,200,120,.3)}
+h1{font-size:17px;font-weight:700;letter-spacing:.01em;margin-bottom:6px;
+  background:linear-gradient(135deg,#e86060,#f0c878);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.sub{font-size:12.5px;color:rgba(255,255,255,.35);line-height:1.55;max-width:300px;margin:0 auto 24px}
+.btn{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:10px 28px;border-radius:12px;
+  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);
+  color:rgba(255,255,255,.55);font-size:12px;font-weight:600;letter-spacing:.03em;
+  text-decoration:none;cursor:pointer;transition:all .2s;font-family:inherit;
+}
+.btn:hover{background:rgba(255,255,255,.08);color:rgba(255,255,255,.8);border-color:rgba(255,255,255,.14)}
+.user{margin-top:20px;font-size:10px;font-weight:500;letter-spacing:.12em;color:rgba(255,255,255,.15);text-transform:lowercase}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<div class="wrap">
+  <div class="card">
+    <div class="clock-wrap">
+      <div class="clock-face">
+        <div class="clock-dot"></div>
+        <div class="clock-hand clock-h"></div>
+        <div class="clock-hand clock-m"></div>
+        <div class="clock-hand clock-s"></div>
+        <div class="clock-center"></div>
+      </div>
+    </div>
+    <h1><span data-i18n="sub_expired_page_title"></span></h1>
+    <p class="sub"><span data-i18n="sub_expired_page_text"></span></p>
+    <a class="btn" data-nav="logout" href="#">← Logout</a>
+    <div class="user"><span data-user="name"></span></div>
+  </div>
+</div>
+<script>
+!function(){
+  var hEl=document.querySelector('.clock-h'),
+      mEl=document.querySelector('.clock-m'),
+      sEl=document.querySelector('.clock-s');
+  function tick(){
+    var d=new Date(),h=d.getHours()%12,m=d.getMinutes(),s=d.getSeconds(),ms=d.getMilliseconds();
+    var sD=(s+ms/1000)*6;
+    var mD=(m*6)+(s*.1);
+    var hD=(h*30)+(m*.5);
+    if(sEl)sEl.style.transform='rotate('+sD+'deg)';
+    if(mEl)mEl.style.transform='rotate('+mD+'deg)';
+    if(hEl)hEl.style.transform='rotate('+hD+'deg)';
+    requestAnimationFrame(tick);
+  }
+  tick();
+}();
+</script>
+<script>
+window.__d=/*__CFMD_BOOT__*/null;
+(function(){
+  var d=window.__d||{}, dict=d.i||{};
+  function t(k){return dict[k]||k;}
+  document.documentElement.lang=d.l||'ru';
+  document.querySelectorAll('[data-i18n]').forEach(function(el){el.textContent=t(el.getAttribute('data-i18n'));});
+  document.querySelectorAll('[data-user="name"]').forEach(function(el){el.textContent=d.u||'';});
+  var out=document.querySelector('[data-nav=logout]');
+  if(out) out.href=(d.b||'/dashboard')+'?logout=1';
+})();
+</script>
+</body></html>

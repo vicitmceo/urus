@@ -1,0 +1,3 @@
+/var/www/html/agent/build/CMakeFiles/cfmd_agent.dir
+/var/www/html/agent/build/CMakeFiles/edit_cache.dir
+/var/www/html/agent/build/CMakeFiles/rebuild_cache.dir

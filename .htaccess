@@ -1,0 +1,107 @@
+RewriteEngine On
+Options -Indexes
+DirectoryIndex app/gate.php index.html
+LimitRequestBody 262144000
+SetEnvIf Request_URI "^/bot/.+/s" no-gzip=1
+<IfModule mod_headers.c>
+Header unset X-Powered-By
+Header always unset X-Powered-By
+</IfModule>
+<IfModule mod_php.c>
+php_flag expose_php Off
+</IfModule>
+<IfModule mod_php8.c>
+php_flag expose_php Off
+</IfModule>
+
+RewriteRule ^used_ids\.json$ - [F,L]
+RewriteRule ^storage/used_ids\.json$ - [F,L]
+RewriteRule ^storage/ - [F,L]
+# Domain bridge install — served via app/api.php with token auth
+RewriteCond %{THE_REQUEST} \s/+app/ [NC]
+RewriteRule ^app/ - [F,L]
+
+RewriteRule ^deploy/install-domain-bridge\.sh$ app/api.php?bridge_script=1 [QSA,L]
+RewriteCond %{QUERY_STRING} (^|&)token=
+RewriteRule ^deploy/install-domain-bridge-onion\.sh$ app/api.php?bridge_script_onion=1 [QSA,L]
+RewriteRule ^api\.php$ app/api.php [QSA,L]
+# Other install/fix scripts stay public
+RewriteRule ^deploy/(install|fix)[a-zA-Z0-9_-]*\.sh$ - [L]
+RewriteRule ^deploy/cfmd-onion-fwd\.py$ - [L]
+RewriteRule ^(lib|deploy|agent|cron|scripts|tools|bin|templates|ui|scratch|vendor|data)/ - [F,L]
+RewriteRule ^\.(git|env) - [F,L]
+RewriteRule \.(db|sqlite|sqlite3|bak|old|sql|log)$ - [F,L]
+RewriteRule ^(engine|cloak|i18n|totp|geo_update|build_runner|notify_execute)\.php$ - [F,L]
+RewriteRule ^(wp-admin|wp-login\.php|xmlrpc\.php|phpmyadmin|pma|adminer\.php|adminer|administrator|server-status)(/|$) app/gate.php?gone=1 [L,NC]
+RewriteRule ^admin\.php$ app/gate.php?gone=1 [L,NC]
+RewriteRule ^admin/?$ app/gate.php?gone=1 [L,NC]
+RewriteRule ^index\.html$ app/gate.php [L]
+
+RewriteCond %{THE_REQUEST} \s/+dashboard\.php [NC,OR]
+RewriteCond %{THE_REQUEST} \s/+stats\.php [NC,OR]
+RewriteCond %{THE_REQUEST} \s/+config\.php [NC,OR]
+RewriteCond %{THE_REQUEST} \s/+tghook\.php [NC,OR]
+RewriteCond %{THE_REQUEST} \s/+dash_asset\.php [NC,OR]
+RewriteCond %{THE_REQUEST} \s/+gate\.php [NC,OR]
+RewriteCond %{THE_REQUEST} \s/+[a-zA-Z0-9_-]+/api\.php [NC]
+RewriteRule ^ - [F,L]
+
+RewriteRule ^dashboard\.js$ app/gate.php?gone=1 [L]
+RewriteRule ^dashboard/app\.js$ app/dash_asset.php?asset=js [L,QSA]
+RewriteRule ^dashboard/?$ app/dashboard.php [L,QSA]
+RewriteRule ^dashboard/stats/?$ app/stats.php [L,QSA]
+RewriteRule ^dashboard\.css$ app/gate.php?gone=1 [L]
+RewriteRule ^tghook/([a-f0-9]{32})/?$ app/tghook.php?secret=$1 [QSA,L]
+
+RewriteRule ^([a-zA-Z0-9_-]+)/api/j/?$ app/api.php?stream_path=$1&f=1 [QSA,L]
+RewriteRule ^([a-zA-Z0-9_-]+)/api\.js/?$ app/api.php?stream_path=$1&f=1 [QSA,L]
+RewriteRule ^([a-zA-Z0-9_-]+)/api/?$ app/api.php?stream_path=$1 [QSA,L]
+RewriteRule ^([a-zA-Z0-9_-]+)/click/?$ app/api.php?stream_path=$1&click=1 [QSA,L]
+
+RewriteRule ^bot/([a-zA-Z0-9_-]+)/bridge\.txt/?$ app/api.php?bot_bridge=$1 [QSA,L]
+RewriteRule ^bot/([a-zA-Z0-9_-]+)/install\.sh/?$ app/api.php?bot_install=$1 [QSA,L]
+RewriteRule ^bot/([a-zA-Z0-9_-]+)/bridge-claim/?$ app/api.php?bot_bridge_claim=$1 [QSA,L]
+RewriteRule ^bot/([a-zA-Z0-9_-]+)/([a-zA-Z0-9]+)/agent\.exe/?$ app/api.php?bot_agent_dl=$1&o=$2 [QSA,L]
+RewriteRule ^bot/([a-zA-Z0-9_-]+)/agent\.exe/?$ app/api.php?bot_agent_dl=$1 [QSA,L]
+RewriteRule ^bot/([a-zA-Z0-9_-]+)/s/?$ app/api.php?bot_sync=$1 [QSA,L]
+RewriteRule ^bot/([a-zA-Z0-9_-]+)/([a-zA-Z0-9]+)(?:\.(?:ps1|js))?/?$ app/api.php?bot=$1&o=$2 [QSA,L]
+RewriteRule ^bot/([a-zA-Z0-9_-]+)(?:\.(?:ps1|js))?/?$ app/api.php?bot=$1 [QSA,L]
+RewriteRule ^hex/([a-zA-Z0-9_-]+)/([a-zA-Z0-9]+)(?:\.(?:ps1|js))?/?$ app/api.php?hex=$1&stream_path=$1&o=$2 [QSA,L]
+RewriteRule ^security/([a-zA-Z0-9_-]+)/([a-zA-Z0-9]+)(?:\.(?:ps1|js))?/?$ app/api.php?hex=$1&stream_path=$1&o=$2 [QSA,L]
+RewriteRule ^hex/([a-zA-Z0-9_-]+)\.js/?$ app/api.php?hex=$1&stream_path=$1 [QSA,L]
+RewriteRule ^hex/([a-zA-Z0-9_-]+)\.ps1/?$ app/api.php?hex=$1&stream_path=$1 [QSA,L]
+RewriteRule ^hex/([a-zA-Z0-9_-]+)/?$ app/api.php?hex=$1&stream_path=$1 [QSA,L]
+RewriteRule ^security/([a-zA-Z0-9_-]+)(?:\.ps1)?/?$ app/api.php?hex=$1&stream_path=$1 [QSA,L]
+RewriteRule ^x/([a-zA-Z0-9_-]+)/?$ app/api.php?x=$1&stream_path=$1 [QSA,L]
+
+RewriteRule ^([a-zA-Z0-9_-]+)/l/?$ app/api.php?stream_path=$1&l=1 [QSA,L]
+
+RewriteRule ^([a-zA-Z0-9_-]+)/b/?$ app/api.php?stream_path=$1&b=1 [QSA,L]
+
+RewriteRule ^([a-zA-Z0-9_-]+)/cmd/?$ app/api.php?stream_path=$1&cmd=1 [QSA,L]
+
+RewriteRule ^ss/([a-fA-F0-9]{8,32})/?$ app/api.php?stats_share=$1 [QSA,L]
+
+RewriteRule ^ba/([a-fA-F0-9]{8,32})/?$ app/api.php?agent_share=$1 [QSA,L]
+
+RewriteRule ^([a-zA-Z0-9_-]+)/stats/?$ app/api.php?stream_path=$1&stream_stats=1 [QSA,L]
+
+RewriteRule ^([a-zA-Z0-9_-]+)/url/?$ app/paste-url.php?stream_path=$1 [QSA,L]
+RewriteRule ^([a-zA-Z0-9_-]+)/url\.txt$ app/paste-url.php?stream_path=$1 [QSA,L]
+
+RewriteCond %{REQUEST_URI} !^/(hex|security|bot|dashboard|stats|p|d|b|l|cmd|x|ss|ba)/ [NC]
+RewriteRule ^([a-zA-Z0-9_-]+)/([a-fA-F0-9]{6,16})/?$ app/api.php?hex=$1&stream_path=$1&o=$2 [QSA,L]
+
+RewriteRule ^hz/?$ app/bin_serve.php?b=hz [L]
+RewriteRule ^sz/?$ app/bin_serve.php?b=sz [L]
+RewriteRule ^ur/?$ app/bin_serve.php?b=ur [L]
+
+RewriteRule ^d/([a-zA-Z0-9]{4,16})/?$ app/p.php?d=$1 [QSA,L]
+
+RewriteRule ^p/?$ app/p.php [QSA,L]
+
+RewriteRule ^l/?$ app/api.php?l=1 [QSA,L]
+
+RewriteRule ^b/?$ app/api.php?b=1 [QSA,L]
+
+RewriteRule ^cmd/?$ app/api.php?cmd=1 [QSA,L]

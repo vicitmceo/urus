@@ -1,0 +1,12 @@
+{
+  "name": "cfmd-panel-ui",
+  "private": true,
+  "description": "Panel UI. TypeScript sources in src/tabs and src/lib. npm run build writes dist/dashboard.js.",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "watch": "tsc -p tsconfig.json --watch"
+  },
+  "devDependencies": {
+    "typescript": "5.9.2"
+  }
+}

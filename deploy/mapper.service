@@ -1,0 +1,17 @@
+[Unit]
+Description=PE sync mapper server
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/mapper
+Environment=MAPPER_API_KEY=change-me
+Environment=MAPPER_PAYLOAD_KEY=change-me-too
+ExecStart=/usr/bin/python3 /opt/mapper/mapper_server.py --dir /opt/mapper/payloads --manifest /opt/mapper/manifest.json --host 0.0.0.0 --port 8765
+Restart=on-failure
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
